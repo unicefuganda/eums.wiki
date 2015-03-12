@@ -18,11 +18,12 @@ In order to run EUMS, you'll need the following prerequisites installed on your 
 
 ##Create the provisioning parameters file.
 You will need to create a text file with the following provisioning parameters. 
-*USER=user
-*KEY_LOCATION=/Users/me/.ssh/my_private_key_to_the_instance
-*HOST_IP=10.10.10.10
-*RAPIDPRO_API_TOKEN=RapidProToken
-*MAILGUN_ACCESS_KEY=mailgunToken
+
+* USER=user
+* KEY_LOCATION=/Users/me/.ssh/my_private_key_to_the_instance
+* HOST_IP=10.10.10.10
+* RAPIDPRO_API_TOKEN=RapidProToken
+* MAILGUN_ACCESS_KEY=mailgunToken
 
 No comments are allowed in this file. See [scripts/sample-provisioning-params.txt](https://github.com/unicefuganda/eums/blob/master/scripts/sample-provisioning-params.txt) for a sample provisioning file.
 
