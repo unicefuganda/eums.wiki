@@ -1,8 +1,9 @@
 # Setup
 ## Prerequisites
 In order to run EUMS, you'll need the following prerequisites installed on your server:
-* PostgreSQL 9.4. Follow the instructions at [this](http://www.postgresql.org/download/) link for your particular server OS to get this properly setup.
+* PostgreSQL 9.3 or above. Follow the instructions at [this](http://www.postgresql.org/download/) link for your particular server OS to get this properly setup.
 * Chef 11.8.2
+* Node
 * 
 
 ## Create postgres user for PostgreSQL
