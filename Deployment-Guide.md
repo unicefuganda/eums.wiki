@@ -1,13 +1,8 @@
 # Setup
 ## Prerequisites
 In order to run EUMS, you'll need the following prerequisites installed on your server:
-* PostgreSQL 9.3 or above. Follow the instructions at [this](http://www.postgresql.org/download/) link for your particular server OS to get this properly setup.
 * Chef 11.8.2
 * Node
-* 
-
-## Create postgres user for PostgreSQL
-`$ createuser -s -r postgres`
 
 ## Clone the EUMS repository
 ```
@@ -20,7 +15,6 @@ $ cd eums
 
 ## Create the provisioning parameters file.
 You will need to create a text file with the following provisioning parameters. 
-
 * USER=user
 * KEY_LOCATION=/Users/me/.ssh/my_private_key_to_the_instance
 * HOST_IP=10.10.10.10
