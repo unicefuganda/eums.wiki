@@ -9,4 +9,4 @@ Steps for deploying current EUM system in a new country:
 7. Support for Installation of the system
 8. Support for running/maintenance 
 
-An overview of the Vision tables needed for the initial setup and the regular updates can be found here.
+An overview of the Vision tables needed for the initial setup and the regular updates can be found [here](https://docs.google.com/spreadsheets/d/1fIykHo0rR2KrsXc7jXj1w0EHBAxsano2D481VMR4FU4/edit#gid=0).
