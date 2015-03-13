@@ -22,11 +22,11 @@ $ cd eums
 
 ## Create the provisioning parameters file.
 You will need to create a text file with the following provisioning parameters. 
-* USER - This is the username of the user you need to login as on the server you are deploying to. This user should be able to run the sudo command without requiring a password.
-* KEY_LOCATION - This is the location of the private key that you will need for ssh access to the server you are deploying to. For example /Users/me/.ssh/my_private_key_to_the_instance
-* HOST_IP - This is the IP of the server you are deploying to.
-* RAPIDPRO_API_TOKEN - This is the RapidPro API key that you should have gotten in a previous step.
-* MAILGUN_ACCESS_KEY - This is the Mailgun API key that you should have gotten in a previous step.
+* **USER** - This is the username of the user you need to login as on the server you are deploying to. This user should be able to run the sudo command without requiring a password.
+* **KEY_LOCATION** - This is the location of the private key that you will need for ssh access to the server you are deploying to. For example /Users/me/.ssh/my_private_key_to_the_instance
+* **HOST_IP** - This is the IP of the server you are deploying to.
+* **RAPIDPRO_API_TOKEN** - This is the RapidPro API key that you should have gotten in a previous step.
+* **MAILGUN_ACCESS_KEY** - This is the Mailgun API key that you should have gotten in a previous step.
 
 No comments are allowed in this file. See [scripts/sample-provisioning-params.txt](https://github.com/unicefuganda/eums/blob/master/scripts/sample-provisioning-params.txt) for a sample provisioning file.
 
@@ -45,7 +45,9 @@ Follow the deployment instructions at [this](https://github.com/unicefuganda/con
 # Configuration
 ## Configure the RapidPro account
 The provisioning process creates flows and questions based on flow ids and node ids in the default End User and EUMS IP & Sub-consignees flows in the **UNICEF Uganda** RapidPro account. To configure EUMS to work with a different account, follow the following steps:
+
 1. Import the default End User and EUMS IP & Sub-consignee flows from [here](https://github.com/unicefuganda/eums/blob/master/eums/fixtures/eums-end-user.json) and [here](https://github.com/unicefuganda/eums/blob/master/eums/fixtures/eums-ip-sub-consignees.json) respectively.
+
 2. Map the ids of the flows and the questions in your new EUMS instance's database to the flow ids and the node uuids in the new RapidPro account. If this is not done, your new EUMS instance will not be able to start flows and/or receive messages from end users. To do this, add your mapping to the rapid-pro-id-translation.txt file found [here](https://github.com/unicefuganda/eums/blob/master/scripts/rapid-pro-id-translation-file.txt) and then run the following script on the server.
 ```
 $ cd /home/eums/app/scripts
