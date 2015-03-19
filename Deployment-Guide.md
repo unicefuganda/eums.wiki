@@ -57,6 +57,8 @@ For Consignees and Programmes, use the postgres pgAdmin utility in order to do t
     * NAME: Name of the programme, as it comes from Vision.
     * WB_ELEMENT_EX: Also as is listed in Vision.
 
+* For Users, there is no current simple, automated way to get a bulk set of users into the system. For now, use the web application's admin page to enter in users one by one.
+
 ## Set up the Contacts service
 Follow the deployment instructions [here](https://github.com/unicefuganda/contacts) in order to get the contacts service up and running, as well as populating the contacts collection with an initial set of contacts. 
 
