@@ -55,7 +55,7 @@ For Consignees and Programmes, use the postgres pgAdmin utility in order to do t
 
 * For Programmes, the CSV rows would include NAME and WB_ELEMENT_EX.
     * NAME: Name of the programme, as it comes from Vision.
-    * WB_ELEMENT_EX: Also as is listed in Vision.
+    * WBS_ELEMENT_EX: Also as is listed in Vision.
 
 * For Users, there is no current simple, automated way to get a bulk set of users into the system. For now, use the web application's admin page to enter in users one by one.
 
