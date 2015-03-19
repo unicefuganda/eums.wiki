@@ -33,14 +33,16 @@ No comments are allowed in this file. See [scripts/sample-provisioning-params.tx
 ## Run the installation script for EUMS
 ```
 $ ./scripts/staging.sh /path/to/your/provisioning-params.txt
-
-# Notes:
- - Use the API token for the RapidPro instance you want to connect the instance you are provisioning to.
- - Not specifying the RapidPro token will cause provisioning not to replace your settings. This is useful when you are re-provisioning an instance.
 ```
 
-## Set up the contacts service
-Follow the deployment instructions at [this](https://github.com/unicefuganda/contacts) link to get the contacts service up and running.
+#### Notes:
+- Use the API token for the RapidPro instance you want to connect the instance you are provisioning to.
+- Not specifying the RapidPro token will cause provisioning not to replace your settings. This is useful when you are re-provisioning an instance.
+- This script will setup the appropriate database schema for the EUMS instance. In addition, it will populate many of the tables with reference data, including adding one user with superuser privileges.
+- This script will NOT populate the Consignees and Programme tables, nor the Contacts and Users table (outside of the one superuser). Please see below on instructions for populating these tables with an initial set of data.
+
+## Set up the Contacts service
+Follow the deployment instructions [here](https://github.com/unicefuganda/contacts) in order to get the contacts service up and running, as well as populating the contacts collection with an initial set of contacts. 
 
 # Configuration
 ## Configure the RapidPro account
