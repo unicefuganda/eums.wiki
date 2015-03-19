@@ -41,6 +41,12 @@ $ ./scripts/staging.sh /path/to/your/provisioning-params.txt
 - This script will setup the appropriate database schema for the EUMS instance. In addition, it will populate many of the tables with reference data, including adding one user with superuser privileges.
 - This script will NOT populate the Consignees and Programme tables, nor the Contacts and Users table (outside of the one superuser). Please see below on instructions for populating these tables with an initial set of data.
 
+## Importing data for Consignees, Programmes, and Users
+
+**Note:** For importing in Contacts, see below under the setup for the Contacts service.
+
+For Consignees and Programmes, use the postgres pgAdmin utility in order to do the import. This will require the data to be within a CSV file, without headers.
+
 ## Set up the Contacts service
 Follow the deployment instructions [here](https://github.com/unicefuganda/contacts) in order to get the contacts service up and running, as well as populating the contacts collection with an initial set of contacts. 
 
