@@ -1,0 +1,75 @@
+# Guide To VISION Import
+
+The VISION import feature in EUMS allows for the capability to import **Sales Order**, **Purchase Order** and **Release Order** data exported from VISION. The data for each one of these needs to be exported according to the formats given below.
+
+***
+
+### Sales Orders
+
+*   Column 1: Sales Document
+*   Column 2: Sales Document Item
+*   Column 3: Material
+*   Column 4: Sales Order Qty
+*   Column 6: Item budget
+*   Column 10: Document Date
+*   Column 11: Description
+*   Column 14: WBS Element
+
+**Note:** _All other column data in the sales order file will be ignored._
+
+Current functionality for the sales order import goes as follows for each row in the file:
+
+1. Look to see if a sales order exists in the system matching the Sales Document number (Column 1). If no sales order exists a new is created, else the matching value is used to import the sales order item.
+2. Find if a sales order item already exits in the database matching the Sales Document number (Column 1) as well as the Material code (Column 3) and Item Description (Column 11). If no sales order item exists in the system a new one is created else it is ignored.
+
+***
+
+### Purchase Orders
+
+*   Column 7: PurchDoc
+*   Column 8: PO Item
+*   Column 10: Material
+*   Column 11: PurchaseOrderMaterialText
+*   Column 17: USD Value
+*   Column 19: QntyPoLineOrder
+*   Column 21: Sales Document
+*   Column 22: Soitem
+*   Column 43: PO Release Date
+
+**Note:** _All other column data in the sales order file will be ignored._
+
+Current functionality for the purchase order import goes as follows for each row in the file:
+
+1. Look to see if a purchase order exists in the system matching the PurchDoc number (Column 7). If a matching value is found it is used to import the purchase order item. If no matching purchase order is found, the import first looks to see if a matching Sales Order (Column 21) exists in the system. If no sales order exists, that row is ignored and the import moves onto the next row, else if found a new purchase order is created.
+2. Find if a sales order item already exits in the database matching the Soitem (Column 22). If no sales order item exists in the system that row is ignored.
+3. However, if a sales order item does exist then look to see if a purchase order item already exits in the database matching the PurchDoc (Column 6) as well as the PO Item (Column 8) and having the same sales order item found in step 2. If no purchase order item exists in the system a new one is created, else it is ignored.
+
+***
+
+### Release Orders
+
+*   Column 1: Release Order Number
+*   Column 2: Release Order Item
+*   Column 4: Recommended Delivery Date
+*   Column 5: Material
+*   Column 6: Material Description
+*   Column 7: Delivery Quantity
+*   Column 8: Value
+*   Column 12: Consignee
+*   Column 13: Consignee Name
+*   Column 15: Sales Document
+*   Column 16: Purchasing Document
+*   Column 23: Waybill Number
+*   Column 41: Sales Document Item
+*   Column 42: Purchasing Item 
+
+**Note:** _All other column data in the sales order file will be ignored._
+
+Current functionality for the release order import goes as follows for each row in the file:
+
+1. Look to see if a release order exists in the system matching the Release Order Number (Column 1). If a matching value is found it is used to import the release order item. If no matching release order is found, the import first looks to see if a matching Sales Document (Column 15) and matching Purchasing Document (Column 15) exist in the system. If any of these are not found, that row is ignored and the import moves onto the next row, else if found a new release order is created.
+2. Find if a purchase order item already exits in the database matching the Purchasing Document (Column 16) and the Purchasing Item (Column 42). If no purchase order item exists in the system that row is ignored.
+3. However, if a purchase order item does exist then look to see if a release order item already exits in the database matching the Release Order Item (Column 2) and having the same purchase order item found in step 2. If no release order item exists in the system a new one is created, else it is ignored.
+
+
+ 
