@@ -47,6 +47,16 @@ $ ./scripts/staging.sh /path/to/your/provisioning-params.txt
 
 For Consignees and Programmes, use the postgres pgAdmin utility in order to do the import. This will require the data to be within a CSV file, without headers.
 
+* For Consignees, the CSV rows would include NAME, CUSTOMER_ID, and TYPE.
+** NAME: Name of the consignee, as listed in Vision.
+** CUSTOMER ID: Customer id, which also comes from Vision.
+** TYPE: 'implementing partner' can be entered as a default for all rows.
+** e.g. 'John Smith', '22', 'implementing partner'
+
+* For Programmes, the CSV rows would include NAME and WB_ELEMENT_EX.
+** NAME: Name of the programme, as it comes from Vision.
+** WB_ELEMENT_EX: Also as is listed in Vision.
+
 ## Set up the Contacts service
 Follow the deployment instructions [here](https://github.com/unicefuganda/contacts) in order to get the contacts service up and running, as well as populating the contacts collection with an initial set of contacts. 
 
