@@ -79,4 +79,4 @@ Current functionality for the release order import goes as follows for each row 
 
 # Consignees and Programmes
 
-This data can be pulled from VISION and is needed for the initial setup of a country. In order to import this data into EUMS follow the format and guide defined in the [Deployment Guide](https://github.com/unicefuganda/eums/wiki/Deployment-Guide) 
+This data can be pulled from VISION and is needed for the initial setup of a country. In order to import this data into EUMS follow the format and guide defined in the [Deployment Guide](https://github.com/unicefuganda/eums/wiki/Deployment-Guide).
