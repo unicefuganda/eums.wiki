@@ -38,6 +38,8 @@ Current functionality for the sales order import goes as follows for each row in
 
 **Note:** _All other column data in the sales order file will be ignored._
 
+The purchase order import requires sales orders to exist in the system in order to tie purchase orders to an appropriate sales order and the corresponding sales order item. These must exist in order for purchase orders to be imported.
+
 Current functionality for the purchase order import goes as follows for each row in the file:
 
 1. Look to see if a purchase order exists in the system matching the PurchDoc number (Column 7). If a matching value is found it is used to import the purchase order item. If no matching purchase order is found, the import first looks to see if a matching Sales Order (Column 21) exists in the system. If no sales order exists, that row is ignored and the import moves onto the next row, else if found a new purchase order is created.
@@ -64,6 +66,8 @@ Current functionality for the purchase order import goes as follows for each row
 *   Column 42: Purchasing Item 
 
 **Note:** _All other column data in the sales order file will be ignored._
+
+The release order import requires sales orders and purchase orders to exist in the system in order to tie release orders to an appropriate purchase order and the corresponding purchase order items. These must exist in order for release orders to be imported. 
 
 Current functionality for the release order import goes as follows for each row in the file:
 
