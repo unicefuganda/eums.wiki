@@ -26,29 +26,29 @@
 1. **Shape files** reflecting the administrative boundaries of the country where EUMS will be deployed
 
 2. **Sales Orders (ZORD)** – exported from VISION in Spreadsheet format   
-* Document Type : ZCOM, Budget Year (2015), Purchasing Group e.g. 617 for Uganda
-* Daily/weekly import from VISION
+Document Type : ZCOM, Budget Year (2015), Purchasing Group e.g. 617 for Uganda  
+Daily/weekly import from VISION
 
 3. **Purchase Orders (EXPD)** – exported from VISION in Spreadsheet format  
-* Purchasing Group e.g. 617 for Uganda, Pur Ord Doc Type : ZLC and ZOC, Pur Ord Document Date
-* Daily/weekly import from VISION
+Purchasing Group e.g. 617 for Uganda, Pur Ord Doc Type : ZLC and ZOC, Pur Ord Document Date  
+Daily/weekly import from VISION
 
 4. **Release Orders (ZROSTS)** – exported from VISION in Spreadsheet format  
-* Plant e.g. 5617 for Uganda, Release Order Type e.g. ZLO and Release Order Date
-* Daily/weekly import from VISION
+Plant e.g. 5617 for Uganda, Release Order Type e.g. ZLO and Release Order Date  
+Daily/weekly import from VISION
 
 5. **List of consignees (ZCSN)** - This has to be a CSV file which includes NAME, CUSTOMER_ID, and TYPE:  
-* NAME: Name of the consignee, as listed in Vision.
-* CUSTOMER ID: Customer id, which also comes from Vision.
-* TYPE: 'implementing partner' can be entered as a default for all rows.
-* e.g. 'John Smith', '22', 'implementing partner
+NAME: Name of the consignee, as listed in Vision.
+CUSTOMER ID: Customer id, which also comes from Vision.
+TYPE: 'implementing partner' can be entered as a default for all rows.
+e.g. 'John Smith', '22', 'implementing partner
 
 6. **List of Programmes** - For Programmes, the CSV rows would include NAME and WB_ELEMENT_EX:  
-* NAME: Name of the programme, as it comes from Vision.
-* WBS_ELEMENT_EX: Also as is listed in Vision.
+NAME: Name of the programme, as it comes from Vision  
+WBS_ELEMENT_EX: Also as is listed in Vision.
 
 7. **List of System Users** - these are either UNICEF Officials or Implementing Partners that will be using EUMS  
-* System users can be added manually by the system administrator once EUMS is up and running
+System users can be added manually by the system administrator once EUMS is up and running
 
 8. **List of Contacts** - these are sub-consignees or end users the system will interact with.  
-* The contacts can be added manually by system users once EUMS is up and running
+The contacts can be added manually by system users once EUMS is up and running
