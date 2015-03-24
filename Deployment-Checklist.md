@@ -8,6 +8,7 @@ These are the steps for deploying current EUM system in a new country:
    * A deployment guide is available here: https://github.com/unicefuganda/eums/wiki/Deployment-Guide
    * Deployment is done by the UNICEF Innovation Centre Team in Kampala during the pilot phase
    * UNICEF CO to provide up to date shape files reflecting the administrative boundaries of the country where   EUMS will be deployed
+   * UNICEF CO where EUMS will be deployed to have a RapidPro account with a connection either through an Android Relayer or SMS aggregator 
 4. One time import from VISION for first setup
    * An overview of the Vision tables needed for the initial setup and the regular updates can be found [here](https://docs.google.com/spreadsheets/d/1fIykHo0rR2KrsXc7jXj1w0EHBAxsano2D481VMR4FU4/edit#gid=0).
 5. List of Contacts and Users to be imported into system during setup
