@@ -22,7 +22,7 @@
 
 
 
-## **For the UNICEF Innovation Centre Team to deploy a new instance the following information is required from Country Office:**
+**For the UNICEF Innovation Centre Team to deploy a new instance the following information is required from Country Office:**
 * **Shape files** reflecting the administrative boundaries of the country where EUMS will be deployed
 
 * **Sales Orders (ZORD)** – exported from VISION in Spreadsheet format
