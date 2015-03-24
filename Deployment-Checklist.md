@@ -40,7 +40,7 @@ CUSTOMER ID: Customer id, which also comes from Vision.
 TYPE: 'implementing partner' can be entered as a default for all rows.
 e.g. 'John Smith', '22', 'implementing partner
 
-* **List of Programmes ** - For Programmes, the CSV rows would include NAME and WB_ELEMENT_EX:
+* **List of Programmes** - For Programmes, the CSV rows would include NAME and WB_ELEMENT_EX:
 NAME: Name of the programme, as it comes from Vision.
 WBS_ELEMENT_EX: Also as is listed in Vision.
 
