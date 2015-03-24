@@ -19,3 +19,27 @@
    * This is taken care of by the UNICEF Innovation Centre Team in Kampala during the pilot phase
 8. Support for running/maintenance 
    * This is taken care of by the UNICEF Innovation Centre Team in Kampala during the pilot phase
+
+## **For the UNICEF Innovation Centre Team to deploy a new instance the following information is required from Country Office:**
+* **Shape files** reflecting the administrative boundaries of the country where EUMS will be deployed
+
+* **Sales Orders (ZORD)** – exported from VISION in Spreadsheet format
+Document Type : ZCOM, Budget Year (2015), Purchasing Group e.g. 617 for Uganda
+
+* **Purchase Orders (EXPD)** – exported from VISION in Spreadsheet format
+Purchasing Group e.g. 617 for Uganda, Pur Ord Doc Type : ZLC and ZOC, Pur Ord Document Date
+
+* Release Orders (ZROSTS) – exported from VISION in Spreadsheet format
+Plant e.g. 5617 for Uganda, Release Order Type e.g. ZLO and Release Order Date
+
+* List of consignees (ZCSN)
+This has to be a CSV file which includes NAME, CUSTOMER_ID, and TYPE:
+NAME: Name of the consignee, as listed in Vision.
+CUSTOMER ID: Customer id, which also comes from Vision.
+TYPE: 'implementing partner' can be entered as a default for all rows.
+e.g. 'John Smith', '22', 'implementing partner
+
+5.	List of Programmes
+For Programmes, the CSV rows would include NAME and WB_ELEMENT_EX:
+NAME: Name of the programme, as it comes from Vision.
+WBS_ELEMENT_EX: Also as is listed in Vision.
