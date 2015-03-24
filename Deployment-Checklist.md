@@ -1,4 +1,4 @@
-**These are the requirements and steps for deploying current EUM system in a new country:**
+**Requirements and steps for setting up EUMS**
 
 1. Cloud space: Amazon Web Service(AWS) Instance
    * This is taken care of by the UNICEF Innovation Centre Team in Kampala during the pilot phase
