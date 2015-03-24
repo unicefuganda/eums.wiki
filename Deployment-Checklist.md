@@ -1,4 +1,4 @@
-These are the steps for deploying current EUM system in a new country:
+**These are the steps for deploying current EUM system in a new country:**
 
 1. Cloud space: Amazon Web Service(AWS) Instance
    * This is taken care of by the UNICEF Innovation Centre Team in Kampala during the pilot phase
