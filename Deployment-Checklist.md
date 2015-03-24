@@ -25,7 +25,7 @@
 **To deploy a new instance the following information is required from the Country Office:**
 * **Shape files** reflecting the administrative boundaries of the country where EUMS will be deployed
 
-* **Sales Orders (ZORD)** – exported from VISION in Spreadsheet format
+* **Sales Orders (ZORD)** – exported from VISION in Spreadsheet format  
 Document Type : ZCOM, Budget Year (2015), Purchasing Group e.g. 617 for Uganda
 
 * **Purchase Orders (EXPD)** – exported from VISION in Spreadsheet format
