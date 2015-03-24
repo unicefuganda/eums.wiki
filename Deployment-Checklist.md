@@ -18,35 +18,34 @@
    * This is the responsibility of the UNICEF CO deploying EUMS
 
 7. Technical support during the piloting of EUMS
-   * This is taken care of by the UNICEF Innovation Centre Team in Kampala during the pilot phase
-
-
+   * This is taken care of by the UNICEF Innovation Centre Team in Kampala during the pilot phase  
+  
 
 **To deploy a new instance the following information is required from the Country Office:**
 * **Shape files** reflecting the administrative boundaries of the country where EUMS will be deployed
 
-* **Sales Orders (ZORD)** – exported from VISION in Spreadsheet format  
+* **Sales Orders (ZORD)** – exported from VISION in Spreadsheet format   
 Document Type : ZCOM, Budget Year (2015), Purchasing Group e.g. 617 for Uganda
 
-* **Purchase Orders (EXPD)** – exported from VISION in Spreadsheet format
+* **Purchase Orders (EXPD)** – exported from VISION in Spreadsheet format  
 Purchasing Group e.g. 617 for Uganda, Pur Ord Doc Type : ZLC and ZOC, Pur Ord Document Date
 
-* **Release Orders (ZROSTS)** – exported from VISION in Spreadsheet format
+* **Release Orders (ZROSTS)** – exported from VISION in Spreadsheet format  
 Plant e.g. 5617 for Uganda, Release Order Type e.g. ZLO and Release Order Date
 
-* **List of consignees (ZCSN)** - This has to be a CSV file which includes NAME, CUSTOMER_ID, and TYPE:
+* **List of consignees (ZCSN)** - This has to be a CSV file which includes NAME, CUSTOMER_ID, and TYPE:  
 NAME: Name of the consignee, as listed in Vision.
 CUSTOMER ID: Customer id, which also comes from Vision.
 TYPE: 'implementing partner' can be entered as a default for all rows.
 e.g. 'John Smith', '22', 'implementing partner
 
-* **List of Programmes** - For Programmes, the CSV rows would include NAME and WB_ELEMENT_EX:
+* **List of Programmes** - For Programmes, the CSV rows would include NAME and WB_ELEMENT_EX:  
 NAME: Name of the programme, as it comes from Vision.
 WBS_ELEMENT_EX: Also as is listed in Vision.
 
-* **List of System Users** - these are either UNICEF Officials or Implementing Partners that will be using EUMS
+* **List of System Users** - these are either UNICEF Officials or Implementing Partners that will be using EUMS  
 System users can be added manually by the system administrator once EUMS is up and running
 
-* **List of Contacts** - these are sub-consignees or end users the system will interact with.
+* **List of Contacts** - these are sub-consignees or end users the system will interact with.  
 The contacts can be added manually by system users once EUMS is up and running
 
