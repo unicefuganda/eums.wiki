@@ -1,7 +1,7 @@
 Steps for deploying current EUM system in a new country:
 
-1. Cloud space: 
-2. Domain Name:
+1. Cloud space: Amazon Web Service(AWS) Instance
+2. Domain Name:"countryname.eums.uniceflabs.org"
 3. Dashboard, shapefiles, configuration with RapidPro, etc.
 4. One time import from VISION for first setup
 5. List of Contacts and Users to be imported into system during setup
