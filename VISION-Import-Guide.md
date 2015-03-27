@@ -2,6 +2,8 @@
 
 The VISION import feature in EUMS allows for the capability to import **Sales Order**, **Purchase Order** and **Release Order** data exported from VISION. The data for each one of these needs to be exported according to the formats given below.
 
+**NOTE:** All files must have the headers in the first row and data in all following rows otherwise the import will break.
+
 ***
 
 ### Sales Orders
