@@ -8,6 +8,8 @@ The VISION import feature in EUMS allows for the capability to import **Sales Or
 
 ### Sales Orders
 
+_Below are the required fields:_
+
 *   Column 1: Sales Document
 *   Column 2: Sales Document Item
 *   Column 3: Material
@@ -27,6 +29,8 @@ Current functionality for the sales order import goes as follows for each row in
 ***
 
 ### Purchase Orders
+
+_Below are the required fields:_
 
 *   Column 7: PurchDoc
 *   Column 8: PO Item
@@ -51,6 +55,8 @@ Current functionality for the purchase order import goes as follows for each row
 ***
 
 ### Release Orders
+
+_Below are the required fields:_
 
 *   Column 1: Release Order Number
 *   Column 2: Release Order Item
