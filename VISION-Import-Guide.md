@@ -58,20 +58,20 @@ Current functionality for the purchase order import goes as follows for each row
 
 _Below are the required fields:_
 
-*   Column 1: Release Order Number
-*   Column 2: Release Order Item
-*   Column 4: Recommended Delivery Date
-*   Column 5: Material
-*   Column 6: Material Description
-*   Column 7: Delivery Quantity
-*   Column 8: Value
-*   Column 12: Consignee
-*   Column 13: Consignee Name
-*   Column 15: Sales Document
-*   Column 16: Purchasing Document
-*   Column 23: Waybill Number
-*   Column 41: Sales Document Item
-*   Column 42: Purchasing Item 
+*   Column 1 / A: Release Order Number
+*   Column 2 / B: Release Order Item
+*   Column 4 / D: Recommended Delivery Date
+*   Column 5 / E: Material
+*   Column 6 / F: Material Description
+*   Column 7 / G: Delivery Quantity
+*   Column 8 / H: Value
+*   Column 12 / L: Consignee
+*   Column 13 / M: Consignee Name
+*   Column 15 / O: Sales Document
+*   Column 16 / P: Purchasing Document
+*   Column 23 / W: Waybill Number
+*   Column 41 / AO: Sales Document Item
+*   Column 42 / AP : Purchasing Item 
 
 **Note:** _All other column data in the release order file will be ignored._
 
