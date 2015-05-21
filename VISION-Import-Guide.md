@@ -10,14 +10,14 @@ The VISION import feature in EUMS allows for the capability to import **Sales Or
 
 _Below are the required fields:_
 
-*   Column 1: Sales Document
-*   Column 2: Sales Document Item
-*   Column 3: Material
-*   Column 4: Sales Order Qty
-*   Column 6: Item budget
-*   Column 10: Document Date
-*   Column 11: Description
-*   Column 14: WBS Element
+*   Column 1 / Column A: Sales Document
+*   Column 2 / Column B: Sales Document Item
+*   Column 3 / Column C: Material
+*   Column 4 / Column D: Sales Order Qty
+*   Column 6 / Column F: Item budget
+*   Column 10 / Column J: Document Date
+*   Column 11 / Column K: Description
+*   Column 14 / Column N: WBS Element
 
 **Note:** _All other column data in the sales order file will be ignored._
 
