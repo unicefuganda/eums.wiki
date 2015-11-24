@@ -82,9 +82,9 @@ Current functionality for the release order import goes as follows for each row 
 1. Look to see if a release order exists in the system matching the Release Order Number (Column 1). If a matching value is found it is used to import the release order item. If no matching release order is found, the import first looks to see if a matching Sales Document (Column 15) and matching Purchasing Document (Column 15) exist in the system. If any of these are not found, that row is ignored and the import moves onto the next row, else if both are found a new release order is created.
 2. Find if a purchase order item already exits in the database matching the Purchasing Document (Column 16) and the Purchasing Item (Column 42). If no purchase order item exists in the system that row is ignored.
 3. However, if a purchase order item is found then look to see if a release order item already exits in the system matching the Release Order Item (Column 2) and having the same purchase order item found in step 2. If no release order item exists in the system a new one is created, else it is ignored.
- 
+
 ***
 
-# Consignees and Programmes
+### Consignees and Programmes
 
-This data can be pulled from VISION and is needed for the initial setup of a country. In order to import this data into EUMS follow the format and guide defined in the [Deployment Guide](https://github.com/unicefuganda/eums/wiki/Deployment-Guide).
+Use the import mechanism that is now available on the VISION import page within EUMS to import Consignees and Programmes into EUMS.
