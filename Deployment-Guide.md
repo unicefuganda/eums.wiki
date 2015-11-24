@@ -77,5 +77,3 @@ $ ../manage.py runscript translate_rapid_pro_ids
 ##Configure the dashboard map
 
 You can find the steps for configuring the map for a specific country [here](https://github.com/unicefuganda/eums/blob/master/settingup-eums-maps.md).
-
-[VISION import guide](VISION-Import-Guide)
