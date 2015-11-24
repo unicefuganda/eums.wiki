@@ -1,79 +1,81 @@
-# Setup
-## Prerequisites
-In order to run EUMS, you'll need the following prerequisites installed on your server:
-* Chef 11.8.2
+## Setup
 
-You will also need to add your public ssh key to the .ssh/authorized_keys file in the home directory of the user you will be using to deploy on the server you are deploying to.
+### Setup Mailgun account
 
+1. [Mailgun](http://www.mailgun.com/) is used for sending and tracking emails within the system. Visit [this](http://www.mailgun.com/) URL and create an account. Get the account API key which you will use in the following steps.
 
-#NOTE: THE FOLLOWING STEPS SHOULD BE RUN ON THE HOST YOU ARE USING TO DEPLOY AND NOT ON THE SERVER YOU ARE DEPLOYING TO.
+### Setup RapidPro account
 
-## Clone the EUMS repository
-```
-$ git clone https://github.com/unicefuganda/eums.git
-$ cd eums
-```
+[RapidPro](https://rapidpro.io) is used as text messaging service to run surveys in the form of text messages. Create a RapidPro account and get the account API key which you will use in the provisioning step. 
 
-## Setup a MailGun account
-[Mailgun](http://www.mailgun.com/) is used for sending and tracking emails within the system. Visit [this](http://www.mailgun.com/) URL and create an account. Get the account API key which you will use in the following steps.
+### Setup EUMS
 
-## Setup a RapidPro account
-[RapidPro](https://rapidpro.io) is used as text messaging service to run surveys in the form of text messages. Create a RapidPro account and get the account API key which you will use in the provisioning step.
+1. (one-time only) Set up the deploy user on the production server.
+  * Create a user and give them a password.
+  * Edit the /etc/ssh/sshd_config file to allow password authentication.
+  * Allow this user to run sudo on any command. Run 'sudo visudo' and add this line to the bottom of the file: 'deployuser ALL = NOPASSWORD: ALL' (without quotes).
+  * Reboot the machine for these changes to apply.
+2. Download the desired artifacts from the EUMS CI server to the machine from where you will deploy (which is different from the production server).
+  * Log in to http://41.210.128.38/, go to the desired eums-demo build, and go into the latest 'packaging' stage, and click on the 'packaging-job' job. There you will see a tab called 'Artifacts'.
+  * Download all the items within the 'build' directory. Note that you will need to download all the files individually. Make sure that when everything is downloaded, you create the same directory structure that existed on the CI server (i.e. there is a build/ directory with a /deployment directory within it, as well as two files, 'eums_docker_image.tar' and 'install-image-eums.sh', etc.).
+  * Make sure all the scripts are executable within the build/ and deployment/ directories.
+3. Set up the appropriate environment variables and run the deploy script.
+  * You will need to set the following environment variables that will be used when executing the script:
+     * DEPLOY_USER - this is user name you set up in step 1
+     * DEPLOY_USER_PASSWORD - this is the user's password you set up in step 1
+     * DEPLOY_HOST - this is the IP of the Somalia server
+     * CONTACTS_HOST - this will also be the IP of the production server (the Contacts service is currently deployed on same server as EUMS)
+     * RAPIDPRO_API_TOKEN - this is the token that corresponds to the appropriate RapidPro account that Somalia will be using
+     * EMAIL_PASSWORD - We are unsure if this is necessary so can put a random placeholder here for now.
+  * Once environment variables are set, copy the build/deployment/deploy.sh file to your current directory (deploy.sh should be at the same level as build/ directory).
+  * Run deploy.sh
+  * This should take roughly 10-15 minutes, due to the current size of the Docker image.
+4. Your server will be running at this point, but there is an issue with the Postgres db on initial setup. See below for the current workaround until a longer fix can be implemented.
 
-## Create the provisioning parameters file.
-You will need to create a text file with the following provisioning parameters. 
-* **USER** - This is the username of the user you need to login as on the server you are deploying to. This user should be able to run the sudo command without requiring a password.
-* **KEY_LOCATION** - This is the location of the private key that you will need for ssh access to the server you are deploying to. For example /Users/me/.ssh/my_private_key_to_the_instance
-* **HOST_IP** - This is the IP of the server you are deploying to.
-* **RAPIDPRO_API_TOKEN** - This is the RapidPro API key that you should have gotten in a previous step.
-* **MAILGUN_ACCESS_KEY** - This is the Mailgun API key that you should have gotten in a previous step.
+## Workaround for the Postgres issue
 
-No comments are allowed in this file. See [scripts/sample-provisioning-params.txt](https://github.com/unicefuganda/eums/blob/master/scripts/sample-provisioning-params.txt) for a sample provisioning file.
+On a first time deploy, the Postgres database does not get set up properly, therefore the EUMS application will not be running properly on your production server. The main issue is that the postgres initdb script did not run. Once this script is run, we can start up postgres and then create the eums db with appropriate data. Below are the steps for doing this. Note that this workaround is one-time thing only and once completed, the Postgres will be running fine on subsequent deploys.
 
-## Run the installation script for EUMS
-```
-$ ./scripts/staging.sh /path/to/your/provisioning-params.txt
-```
+1. ssh into the production server.
+2. ssh into the running Docker container with the following command: `ssh -p 50000 root@127.0.0.1` (please ask the admin for the password into the Docker container).
+3. Note that Postgres is not running as the data directory never got initialized.
+4. To fix this, first switch to the Postgres user: `su - postgres`
+5. Next, make the appropriate directories: `mkdir -p /var/lib/postgresql/9.3/main`.
+6. Run the init script with this command: `/usr/lib/postgresql/9.3/bin/initdb -D /var/lib/postgresql/9.3/main/`
+7. Switch back to the root user.
+8. Within supervisorctl, start postgres.
+9. Once started, switch back to the postgres user and create the ‘eums’ db along with setting it up with the appropriate data.
+  * Create the 'eums' database with the postgres user - `createdb eums -O postgres`
+  * Run the migrations as the root user - `cd /opt/app/eums; source ~/.virtualenvs/eums/bin/activate; python manage.py migrate`
+  * Create the superuser - `python manage.py createsuperuser`
+  * Setup the permissions - `python manage.py setup_permissions`
+  * Load up the flows and questions - `python manage.py shell_plus < eums/fixtures/load_flows_and_questions.py`
 
-#### Notes:
-- Use the API token for the RapidPro instance you want to connect the instance you are provisioning to.
-- Not specifying the RapidPro token will cause provisioning not to replace your settings. This is useful when you are re-provisioning an instance.
-- This script will setup the appropriate database schema for the EUMS instance. In addition, it will populate many of the tables with reference data, including adding one user with superuser privileges.
-- This script will NOT populate the Consignees and Programme tables, nor the Contacts and Users table (outside of the one superuser). Please see below on instructions for populating these tables with an initial set of data.
+## Configuring the dashboard map
 
-## Importing data for Consignees, Programmes, and Users
+One of the main features of EUMS is having a map on the main dashboard page for the appropriate country. In order to configure this map properly, please refer to the [Map setup guide](https://github.com/unicefuganda/eums/blob/master/settingup-eums-maps.md).
 
-**Note:** For importing in Contacts, see below under the setup for the Contacts service.
+## Import VISION data
 
-For Consignees and Programmes, use the postgres pgAdmin utility in order to do the import. This will require the data to be within a CSV file, without headers.
-
-* For Consignees, the CSV rows would include NAME, CUSTOMER_ID, and TYPE.
-    * NAME: Name of the consignee, as listed in Vision.
-    * CUSTOMER ID: Customer id, which also comes from Vision.
-    * TYPE: 'implementing partner' can be entered as a default for all rows.
-    * e.g. 'John Smith', '22', 'implementing partner'
-
-* For Programmes, the CSV rows would include NAME and WB_ELEMENT_EX.
-    * NAME: Name of the programme, as it comes from Vision.
-    * WBS_ELEMENT_EX: Also as is listed in Vision.
-
-* For Users, there is no current simple, automated way to get a bulk set of users into the system. For now, use the web application's admin page to enter in users one by one.
+At this point you can import VISION data via the VISION import screen within EUMS. Refer to the [VISION import guide](VISION-Import-Guide) on how to import VISION data into EUMS.
 
 ## Set up the Contacts service
 Follow the deployment instructions [here](https://github.com/unicefuganda/contacts) in order to get the contacts service up and running, as well as populating the contacts collection with an initial set of contacts. 
 
-# Configuration
-## Configure the RapidPro account
-The provisioning process creates flows and questions based on flow ids and node ids in the default End User and EUMS IP & Sub-consignees flows in the **UNICEF Uganda** RapidPro account. To configure EUMS to work with a different account, follow the following steps:
+## A Note on mapping EUMS flows to RapidPro flows
 
-1. Import the default End User and EUMS IP & Sub-consignee flows from [here](https://github.com/unicefuganda/eums/blob/master/eums/fixtures/eums-end-user.json) and [here](https://github.com/unicefuganda/eums/blob/master/eums/fixtures/eums-ip-sub-consignees.json) respectively.
+The process for currently mapping flows and questions within EUMS to their corresponding RapidPro flow and action ids is cumbersome, to say the least. Please talk to a core developer in order to accomplish this mapping task in the short term. Note that the core team is working on making this more seamless before the end of EUMS phase 2, and will document proper steps for doing this mapping at that appropriate time.
 
-2. Map the ids of the flows and the questions in your new EUMS instance's database to the flow ids and the node uuids in the new RapidPro account. If this is not done, your new EUMS instance will not be able to start flows and/or receive messages from end users. To do this, add your mapping to the rapid-pro-id-translation.txt file found [here](https://github.com/unicefuganda/eums/blob/master/scripts/rapid-pro-id-translation-file.txt) and then run the following script on the server.
+## A Note on importing in users
+
+For setting users within the EUMS system, there is currently no simple, automated way to get a bulk set of users into the system. For now, use the web application's admin page to enter in users one by one. Note that you can initially log in with the superuser created in the steps above.
+
+## Troubleshooting
+
+Elastic Search is necessary for some of the report pages to function properly. If you find it is not running properly on the production server, this could be because it did not get re-indexed properly on the deploy. To fix this, ssh into the Docker container and follow these steps:
+
 ```
-$ cd /home/eums/app/scripts
-$ ../manage.py runscript translate_rapid_pro_ids
+cd /opt/app/eums
+source ~/.virtualenvs/eums/bin/activate
+python manage.py shell_plus < eums/elasticsearch/run_sync.py
 ```
-
-##Configure the dashboard map
-
-You can find the steps for configuring the map for a specific country [here](https://github.com/unicefuganda/eums/blob/master/settingup-eums-maps.md).
