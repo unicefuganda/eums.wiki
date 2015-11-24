@@ -23,9 +23,9 @@
   * You will need to set the following environment variables that will be used when executing the script:
      * DEPLOY_USER - this is user name you set up in step 1
      * DEPLOY_USER_PASSWORD - this is the user's password you set up in step 1
-     * DEPLOY_HOST - this is the IP of the Somalia server
+     * DEPLOY_HOST - this is the IP of the production server
      * CONTACTS_HOST - this will also be the IP of the production server (the Contacts service is currently deployed on same server as EUMS)
-     * RAPIDPRO_API_TOKEN - this is the token that corresponds to the appropriate RapidPro account that Somalia will be using
+     * RAPIDPRO_API_TOKEN - this is the token that corresponds to the appropriate RapidPro account that the production server will be talking to
      * EMAIL_PASSWORD - We are unsure if this is necessary so can put a random placeholder here for now.
   * Once environment variables are set, copy the build/deployment/deploy.sh file to your current directory (deploy.sh should be at the same level as build/ directory).
   * Run deploy.sh
