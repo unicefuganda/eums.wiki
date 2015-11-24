@@ -1,9 +1,5 @@
 ## Setup
 
-### Setup Mailgun account
-
-1. [Mailgun](http://www.mailgun.com/) is used for sending and tracking emails within the system. Visit [this](http://www.mailgun.com/) URL and create an account. Get the account API key which you will use in the following steps.
-
 ### Setup RapidPro account
 
 [RapidPro](https://rapidpro.io) is used as text messaging service to run surveys in the form of text messages. Create a RapidPro account and get the account API key which you will use in the provisioning step. 
