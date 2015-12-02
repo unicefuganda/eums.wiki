@@ -1,5 +1,3 @@
-# RATIONALE BEHIND ARCHITECTURAL DECISIONS
-
 ## Architectural Principles
 
 ### Modularity and Maintainability
