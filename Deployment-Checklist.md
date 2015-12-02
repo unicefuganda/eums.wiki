@@ -25,6 +25,7 @@
   
 
 **To deploy a new instance the following information is required from the Country Office:**  
+
 1. **Shape files** reflecting the administrative boundaries of the country where EUMS will be deployed
 
 2. **Sales Orders (ZSOCLS)** – exported from VISION in Spreadsheet format   
