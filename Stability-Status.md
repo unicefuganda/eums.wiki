@@ -7,6 +7,18 @@ In addition to the EUMS application itself, these are the other applications or 
 * **Celery** - used for handling asynchronous jobs in the background
 * **RapidPro** - the core messaging tool used for end user communication
 
+Before the end of Phase 2, basic monitoring will be put in place for all processes running under Supervisor. These include:
+
+* The EUMS application (uWSGI)
+* The EUMS main database (PostgreSQL)
+* The Contacts application
+* The Contacts database (MongoDB)
+* The celery process
+* The celery broker (Redis)
+* The ElasticSearch process
+* The web server (nginx)
+
+When one of these applications or processes goes down, basic notifications will be sent to appropriate administrators for that EUMS instance. With the given supervisor logs, an administrator can then diagnose the issue and fix accordingly.
 
 ## Upgrading to a new version
 
