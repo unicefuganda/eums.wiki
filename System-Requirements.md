@@ -1,0 +1,18 @@
+The following is the recommended server specs when deploying a new EUMS instance into production:
+
+* Operating System: Ubuntu 14.04.2 LTS (trusty)
+* RAM: 4GB
+* CPU: 2VCPU
+* Storage: 50GB
+
+## Scaling considerations
+
+Scaling should be determined by the usage of the system over time. Note that for Phase 2, we are going to be deploying separate instances for separate countries, so there is no need at this time to scale for multi-tenancy. However, should there be a need to scale EUMS for even particular instances, this should focus on both the RAM usage at peak times, as well as overall storage capacity.
+
+Just as with the separate processes and applications that make up the EUMS application, basic monitoring should be put in place by system administrators to create alerts when RAM or storage reaches a certain threshold. This is not necessarily an indicator that RAM or storage needs to be increased immediately, but rather an informative indicator that if usage of that system continues to grow, there will need to be a need to increase the RAM and/or storage. This may require the EUMS system to go down for a period of time (hopefully not too long) in order to increase storage capacity and/or RAM on the given machine, or worst case, deploy the EUMS application to a newer, beefier box (whose new specs represent the findings of monitoring the RAM / storage thresholds), and copy over the necessary data to this new box.
+
+## Performance information
+
+The recommended system requirements should provide sufficient resources to make sure performance is not hindered by the hardware (RAM, CPU, and storage capacity). However, it is important to note that as the application grows, there are some application-specific performance areas that should be noted.
+
+The web pages devoted to the home page (dashboard with the map) and the report screens, are two areas that will see response time increase as more users create distributions / use the system. Although performance could be better on these screens, we do make sure to give the user an indication that the page is loading (via a spinner) so they don't think nothing happened. Moving forward, we will try to utilize what we've done for the Supply Efficiency Report screen, which uses ElasticSearch. ElasticSearch provides us a way to not worry about complicated joins in our data model, but rather have an appropriate structure to the data upfront before a user goes to one of these web pages. By the end of Phase 2, not all screens will be using ElasticSearch, but some of the more important ones will be, which will improve performance drastically. For those that will not be using these by the time Phase 2 is done, the setup of ElasticSearch can be leveraged down the line in future phases.
