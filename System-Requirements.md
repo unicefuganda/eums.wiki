@@ -11,7 +11,7 @@ Scaling should be determined by the usage of the system over time. Note that for
 
 Just as with the separate processes and applications that make up the EUMS application, basic monitoring should be put in place by system administrators to create alerts when RAM or storage reaches a certain threshold. This is not necessarily an indicator that RAM or storage needs to be increased immediately, but rather an informative indicator that if usage of that system continues to grow, there will need to be a need to increase the RAM and/or storage. This may require the EUMS system to go down for a period of time (hopefully not too long) in order to increase storage capacity and/or RAM on the given machine, or worst case, deploy the EUMS application to a newer, beefier box (whose new specs represent the findings of monitoring the RAM / storage thresholds), and copy over the necessary data to this new box.
 
-## Performance information
+## Performance
 
 The recommended system requirements should provide sufficient resources to make sure performance is not hindered by the hardware (RAM, CPU, and storage capacity). However, it is important to note that as the application grows, there are some application-specific performance areas that should be noted.
 
