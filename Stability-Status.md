@@ -15,4 +15,4 @@ When one of these applications or processes goes down, basic notifications will 
 
 ## Upgrading to a new version
 
-Please refer to the deployment instructions on how to deploy a new version of the EUMS application. Note that you can ignore the 'one-time only' steps when upgrading to a new version as these are just for the first deployment of the EUMS application for a specific country.
+Please refer to the [Deployment Guide](https://github.com/unicefuganda/eums/wiki/Deployment-Guide) on how to deploy a new version of the EUMS application. Note that you can ignore the 'one-time only' steps when upgrading to a new version as these are just for first-time deployment of the EUMS application for a specific country.
