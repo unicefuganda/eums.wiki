@@ -4,7 +4,7 @@ In addition to the EUMS application itself, these are the other applications or 
 
 * **Contacts Service** - maintains the contact information for the EUMS system
 * **ElasticSearch** - a robust search process that provides quick access to data
-* **Celery** - used for background processes that will run asynchronously (e.g. for kicking off a RapidPro flow for a contact)
+* **Celery** - used for handling asynchronous jobs in the background (e.g. starting a RapidPro flow)
 * **RapidPro** - the messaging tool used to communicate with IPs, Subconsignees, and End Users
 
 
