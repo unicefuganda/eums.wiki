@@ -1,12 +1,5 @@
 # Stability status
 
-In addition to the EUMS application itself, these are the other applications or processes that need to be running in order for EUMS to be functioning properly:
-
-* **Contacts Service** - maintains the contact information for the EUMS system
-* **ElasticSearch** - a robust search process that provides quick access to data
-* **Celery** - used for handling asynchronous jobs in the background
-* **RapidPro** - the core messaging tool used for end user communication
-
 Before the end of Phase 2, basic monitoring will be put in place for all processes running under Supervisor. These include:
 
 * The EUMS application (uWSGI)
