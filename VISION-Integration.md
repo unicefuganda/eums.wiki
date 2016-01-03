@@ -2,7 +2,7 @@
 The VISION integration feature is used instead of VISION import. The VISION integration allows for the capability to pull down **Consignee, Programme, Sales Order, Purchase Order and Release Order** data automatically through the particular endpoints provided by Unicef WebService, then save those data into Eums database.
 
 ## **How to work**
-The VISION integration function needs a **start date** to work at the first time. Once a start date is set on the following page, the sync will be triggered immediately. It may takes a long time, depends on the start date just set. Note that currently the start date can only be changed to an earlier date. e.g. The start date is set initially to 10-Dec-2015, the start date can be changed to 1-Dec-2015, but can not be changed to 20-Dec-2015. After the first time sync, the sync task will be run at midnight daily.
+The VISION integration function needs a **start date** to work at the first time. The start date can be set on the Admin/Settings page, once a start date is set, the sync will be triggered immediately. It may takes a long time, depends on the start date just set. Note that currently the start date can only be changed to an earlier date. e.g. The start date is set initially to 10-Dec-2015, the start date can be changed to 1-Dec-2015, but can not be changed to 20-Dec-2015. After the first time sync, the sync task will be run at midnight daily.
 
 ## **Sales Orders**
 Below are the required fields:
