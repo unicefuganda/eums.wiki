@@ -101,3 +101,25 @@ NOTE: All other programme fields pulled down from the WebService will be ignored
 Current functionality for the programme import goes as follows for each programme object:
 
 1. Look to see if a programme exists in the system matching the OUTCOME_WBS, if a matching one is found, the programme description will be updated as per the OUTCOME_DESCRIPTION, else a programme will be created.
+
+## **Code instruction**
+_sales_order_synchronizer.py_   
+The class is used to sync sales orders.   
+_purchase_order_synchronizer.py_   
+The class is used to sync purchase orders.   
+_release_order_synchronizer.py_   
+The class is used to sync release orders.   
+_order_synchronizer.py_   
+The parent class of three orders synchronizers above.   
+_consignee_synchronizer.py_   
+The class is used to sync consignees.   
+_programme_synchronizer.py_   
+The class is used to sync programmes.   
+_vision_data_synchronizer.py_   
+The parent class of orders, consignee, programme synchronizers above.   
+_sync_runner.py_   
+The class is used to run cronjob.   
+_handles.py_   
+The class is used to listen the change of the start date, once an earlier start date is set, this class will trigger a sync task immediately.   
+_vision_sync_info.py_   
+The database table to record the sync status.   
