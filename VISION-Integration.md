@@ -1,10 +1,10 @@
-VISION Integration
+## **VISION Integration**
 The VISION integration feature is used instead of VISION import. The VISION integration allows for the capability to pull down Consignee, Programme, Sales Order, Purchase Order and Release Order data automatically through the particular endpoints provided by Unicef WebService, then save those data into Eums database.
 
-How to work
+## **How to work**
 The VISION integration function needs a start date to work at the first time. Once a start date is set on the following page, the sync will be triggered immediately. It may takes a long time, depends on the start date just set. Note that currently the start date can only be changed to an earlier date. e.g. The start date is set initially to 10-Dec-2015, the start date can be changed to 1-Dec-2015, but can not be changed to 20-Dec-2015. After the first time sync, the sync task will be run at midnight daily.
 
-Sales Orders
+## **Sales Orders**
 Below are the required fields:
 
 - SALES_ORDER_NO
@@ -25,7 +25,7 @@ Current functionality for the sales order import goes as follows for each sales 
 - Look to see if a sales order exists in system matching the SALES_ORDER_NO. If no sales order exists a new one is created, else the matching value is used to import the sales order item.
 - Find if a sales order item already exits in system matching the SO_ITEM_NO as well as the MATERIAL_CODE and SO_ITEM_DESC If no sales order item exists in the system a new one is created else it is ignored.
 
-Purchase Orders
+## **Purchase Orders**
 Below are the required fields:
 
 - PO_NUMBER
@@ -52,7 +52,7 @@ Current functionality for the purchase order import goes as follows for each pur
 - Look to see if a purchase order exists in the system matching the PO_NUMBER If a matching value is found it is used to import the purchase order item. If no matching purchase order is found, the import first looks to see if a matching SO_NUMBER exists in the system. If no sales order exists, this purchase order is ignored and the import moves onto the next one, else if found a new purchase order is created.
 - If a purchase order is imported in step 1, all purchase order items related to this purchase order will be imported into system unless it has some invalid field value, such as zero amount.
 
-Release Orders
+## **Release Orders**
 Below are the required fields:
 
 - RELEASE_ORDER_NUMBER
@@ -78,7 +78,7 @@ Current functionality for the release order import goes as follows for each rele
 - Find if a purchase order item already exits in system matching the PO_NUMBER and the PO_ITEM. If no purchase order item exists in the system that release order is ignored.
 - However, if a purchase order item is found then look to see if a release order item already exits in the system matching the RELEASE_ORDER_ITEM and having the same purchase order item found in step 2. If no release order item exists in the system a new one is created, else it is ignored.
 
-Consignees
+## **Consignees**
 Below are the required fields:
 
 - CONSIGNEE_NAME
@@ -91,7 +91,7 @@ Current functionality for the consignee import goes as follows for each consigne
 
 - Look to see if a consignee exists in the system matching the CONSIGNEE_CODE, if a matching one is found, the consignee name will be updated as per the CONSIGNEE_NAME, else a consignee will be created.
 
-Programmes
+## **Programmes**
 
 - OUTCOME_DESCRIPTION
 - OUTCOME_WBS
