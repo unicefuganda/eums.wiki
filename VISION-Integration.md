@@ -102,7 +102,7 @@ Current functionality for the programme import goes as follows for each programm
 
 1. Look to see if a programme exists in the system matching the OUTCOME_WBS, if a matching one is found, the programme description will be updated as per the OUTCOME_DESCRIPTION, else a programme will be created.
 
-## **Code instruction**
+## **Code Instruction**
 _sales_order_synchronizer.py_   
 The class is used to sync sales orders.   
 _purchase_order_synchronizer.py_   
