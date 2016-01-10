@@ -26,6 +26,7 @@
      * EMAIL_PASSWORD - We are unsure if this is necessary so can put a random placeholder here for now.
      * VISION_USER - this is the user name you will use to sync the vision data
      * VISION_PASSWORD - this is the password you will use to sync the vision data
+     * VISION_BUSINESS_AREA_CODE - (optional) this is the business area code you will use to sync the vision data. The default code is used for Uganda
      * TIMEZONE - (optional) the default time zone is "Africa/Kampala', you can find the other time zones [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
      * MAP_LATITUDE - (optional) if you want to change to a new map, besides the map file, you have to set the the latitude of the center of that map
      * MAP_LONGITUDE - (optional) if you want to change to a new map, besides the map file, you have to set the longitude of the center of that map
