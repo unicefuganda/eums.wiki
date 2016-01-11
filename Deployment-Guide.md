@@ -6,6 +6,8 @@
 
 ### Setup EUMS
 
+**NOTE:** EUMS assumes that the contacts service is being deployed on the same server as the EUMS application.
+
 1. (one-time only) Set up the deploy user on the production server.
   * Create a user and give them a password.
   * Edit the /etc/ssh/sshd_config file to allow password authentication.
@@ -21,13 +23,14 @@
      * DEPLOY_USER - this is user name you set up in step 1
      * DEPLOY_USER_PASSWORD - this is the user's password you set up in step 1
      * DEPLOY_HOST - this is the IP of the production server
-     * CONTACTS_HOST - this will also be the IP of the production server (the Contacts service is currently deployed on same server as EUMS)
+     * EUMS_HOST - this will be the IP or host of the production server
+     * DJANGO_SECRET_KEY - this should be set to a unique, unpredictable value (e.g. '3=$_20f=x$+*wp(xm07^8m-n=n2zy+w6hc7u985p@4$wad3q3t', but obviously do not use this one).
      * RAPIDPRO_API_TOKEN - this is the token that corresponds to the appropriate RapidPro account that the production server will be talking to
      * EMAIL_PASSWORD - We are unsure if this is necessary so can put a random placeholder here for now.
      * VISION_USER - this is the user name you will use to sync the vision data
      * VISION_PASSWORD - this is the password you will use to sync the vision data
      * VISION_BUSINESS_AREA_CODE - (optional) this is the business area code you will use to sync the vision data. The default code is used for Uganda
-     * TIMEZONE - (optional) the default time zone is "Africa/Kampala', you can find the other time zones [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
+     * TIMEZONE - the time zone for your instance, you can find the other time zones [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
      * MAP_LATITUDE - (optional) if you want to change to a new map, besides the map file, you have to set the the latitude of the center of that map
      * MAP_LONGITUDE - (optional) if you want to change to a new map, besides the map file, you have to set the longitude of the center of that map
      * MAP_LEVEL - (optional) if you want to change to a new map, besides the map file, you have to set the map zoom level
