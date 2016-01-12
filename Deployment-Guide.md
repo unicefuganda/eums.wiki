@@ -9,7 +9,7 @@
 1. (one-time only) Set up the deploy user on the production server.
   * Create a user and give them a password.
   * Edit the /etc/ssh/sshd_config file to allow password authentication.
-  * Allow this user to run sudo on any command. Run 'sudo visudo' and add this line to the bottom of the file: 'deployuser ALL = NOPASSWORD: ALL' (without quotes).
+  * Allow this user to run sudo on any command. Run 'sudo visudo' and add this line to the bottom of the file: 'deployuser ALL=(ALL) NOPASSWD:ALL' (without quotes).
   * Reboot the machine for these changes to apply.
 2. Download the desired artifacts from the EUMS CI server to the machine from where you will deploy (which is different from the production server).
   * Log in to http://41.210.128.38/, go to the desired eums-demo build, and go into the latest 'packaging' stage, and click on the 'packaging-job' job. There you will see a tab called 'Artifacts'.
