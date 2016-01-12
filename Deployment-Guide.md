@@ -26,10 +26,10 @@
      * **EUMS_HOST** - this will be the IP or hostname of the production server
      * **DJANGO_SECRET_KEY** - this should be set to a unique, unpredictable value (e.g. '3=$_20f=x$+*wp(xm07^8m-n=n2zy+w6hc7u985p@4$wad3q3t', but obviously do not use this one).
      * **RAPIDPRO_API_TOKEN** - this is the token that corresponds to the appropriate RapidPro account that the production server will be talking to
-     * **EMAIL_PASSWORD** - We are unsure if this is necessary so can put a random placeholder here for now.
+     * **EMAIL_PASSWORD** - we are unsure if this is necessary so can put a random placeholder here for now
      * **VISION_USER** - this is the user name you will use to sync the vision data
      * **VISION_PASSWORD** - this is the password you will use to sync the vision data
-     * **VISION_BUSINESS_AREA_CODE** - (optional) this is the business area code you will use to sync the vision data. The default code is used for Uganda
+     * **VISION_BUSINESS_AREA_CODE** - this is the business area code you will use to sync the vision data
      * **TIMEZONE** - the time zone for your instance (e.g. 'Africa/Kampala'); you can find time zones [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
      * **MAP_LATITUDE** - the latitude that represents the center latitude of your respective map
      * **MAP_LONGITUDE** - the longitude that represents the center longitude of your respective map
