@@ -6,8 +6,6 @@
 
 ### Setup EUMS
 
-**NOTE:** EUMS assumes that the contacts service is being deployed on the same server as the EUMS application.
-
 1. (one-time only) Set up the deploy user on the production server.
   * Create a user and give them a password.
   * Edit the /etc/ssh/sshd_config file to allow password authentication.
