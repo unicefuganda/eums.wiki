@@ -30,10 +30,10 @@
      * **VISION_USER** - this is the user name you will use to sync the vision data
      * **VISION_PASSWORD** - this is the password you will use to sync the vision data
      * **VISION_BUSINESS_AREA_CODE** - this is the business area code you will use to sync the vision data
-     * **TIMEZONE** - the time zone for your instance (e.g. 'Africa/Kampala'); you can find time zones [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
+     * **TIMEZONE** - the time zone for your instance; you can find time zones [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
      * **MAP_LATITUDE** - the latitude that represents the center latitude of your respective map
      * **MAP_LONGITUDE** - the longitude that represents the center longitude of your respective map
-     * **MAP_LEVEL** - this is the zoom level for your respective map (countries are usually given a value of around 7 or 8 but this can vary depending on size of country)
+     * **MAP_LEVEL** - this is the zoom level for your respective map (countries are usually given a value of around 7 or 8 but this can vary depending on size of country); you can find zoom level explanations [here](http://wiki.openstreetmap.org/wiki/Zoom_levels)
   * Once environment variables are set, copy the build/deployment/deploy.sh file to your current directory (deploy.sh should be at the same level as build/ directory).
   * Run deploy.sh
   * This should take roughly 10-15 minutes, due to the current size of the Docker image.
