@@ -17,7 +17,7 @@
   * Log in to http://41.210.128.38/, go to the desired eums-demo build, and go into the latest 'packaging' stage, and click on the 'packaging-job' job. There you will see a tab called 'Artifacts'.
   * Download all the items within the 'build' directory. Note that you will need to download all the files individually. Make sure that when everything is downloaded, you create the same directory structure that existed on the CI server (i.e. there is a build/ directory with a /deployment directory within it, as well as two files, 'eums_docker_image.tar' and 'install-image-eums.sh', etc.).
   * Make sure all the scripts are executable within the build/ and deployment/ directories.
-  * (Optionally only when to replace the default map) Create a folder with 'map' name and put the map json file into it. Note that the map json file's name must be 'districts.json'. The 'map' directory should be at the same level as the 'build' directory.
+  * **Map Setup:** Create a folder with 'map' name and put the map json file into it. Note that the map json file's name must be 'districts.json'. The 'map' directory should be at the same level as the 'build' directory.
 3. Set up the appropriate environment variables and run the deploy script.
   * You will need to set the following environment variables that will be used when executing the script:
      * **DEPLOY_USER** - this is user name you set up in step 1
