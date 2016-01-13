@@ -13,6 +13,7 @@
   * Reboot the machine for these changes to apply.
 2. (one-time only) Set the label on the RapidPro flows.
   * Apply the following labels to the corresponding flow:
+
   | Flow | Label Name |
   | ---- | ---------- |
   | IP Flow | IMPLEMENTING_PARTNER |
