@@ -11,7 +11,7 @@
   * Edit the /etc/ssh/sshd_config file to allow password authentication.
   * Allow this user to run sudo on any command. Run 'sudo visudo' and add this line to the bottom of the file: 'deployuser ALL=(ALL) NOPASSWD:ALL' (without quotes).
   * Reboot the machine for these changes to apply.
-2. (one-time only) Set the label on the RapidPro flows.
+2. (one-time only) Apply labels to the RapidPro flows.
   * Apply the following labels to the corresponding flow:
  
   | Flow | Label Name |
