@@ -1,5 +1,3 @@
-## Setup
-
 ### RapidPro
 
 1. Create a [RapidPro](https://app.rapidpro.io) account and get the API key for that account (you will need this key for the below provisioning steps). 
@@ -13,7 +11,7 @@
   | Middle Man / Sub-consignee Flow | SUB_CONSIGNEES |
   | End User Flow | END_USER |
 
-### Setup EUMS
+### EUMS
 
 1. (one-time only) Set up the deploy user on the production server.
   * Create a user and give them a password.
