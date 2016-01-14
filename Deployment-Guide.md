@@ -2,7 +2,7 @@
 
 ### RapidPro
 
-1. Create a [RapidPro](https://app.rapidpro.io) account and get the account API key (you will need this key for the below provisioning steps). 
+1. Create a [RapidPro](https://app.rapidpro.io) account and get the API key for that account (you will need this key for the below provisioning steps). 
 2. Clone the appropriate flows from an existing RapidPro account and import them into your new account.
 3. Within each flow, make sure to point the Webhooks to the appropriate EUMS hostname (which is specified below in the provisioning steps).
 4. Make sure to apply the following labels to the corresponding flows:
