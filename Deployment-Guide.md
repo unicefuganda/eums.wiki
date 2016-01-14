@@ -40,11 +40,7 @@
 
 3a. (Deploying from CI server) Set up a new pipeline for your production deploy.
   * Clone a previous production-like pipeline. Make sure name reflects your new production deploy.
-  * Update the environment variables:
-    * Within the deploy-qa stage's environment variables, set the EUMS_HOST and DEPLOY_HOST to the appropriate values (see environment variables below).
-    * Within your new pipeline's top level environment variables, add your new DJANGO_SECRET_KEY variable to the Secure Variables section.
-    * Update the map environment variables in the environment variable section: MAP_LATITUDE, MAP_LONGITUDE, and MAP_LEVEL.
-    * Update th
+  * Update the environment variables in the pipeline's top level 'Environment Variables' tab.
 3b. (Deploying from non-CI server) Download the desired artifacts from the EUMS CI server to the machine from where you will deploy (which is different from the production server).
   * Log in to http://41.210.128.38/, go to the desired eums-demo build, and go into the latest 'packaging' stage, and click on the 'packaging-job' job. There you will see a tab called 'Artifacts'.
   * Download all the items within the 'build' directory. Note that you will need to download all the files individually. Make sure that when everything is downloaded, you create the same directory structure that existed on the CI server (i.e. there is a build/ directory with a /deployment directory within it, as well as two files, 'eums_docker_image.tar' and 'install-image-eums.sh', etc.).
