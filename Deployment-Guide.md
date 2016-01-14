@@ -31,6 +31,8 @@ The following environment variables need to be set in order for a successful dep
 | MAP_LONGITUDE | No | the longitude that represents the center longitude of your respective map |
 | MAP_LEVEL | No | this is the zoom level for your respective map; you can find zoom level explanations [here](http://wiki.openstreetmap.org/wiki/Zoom_levels) |
 
+Below are the steps for deploying EUMS. Follow the appropriate steps depending on whether you are deploying EUMS using the Go CI server, or whether you are deploying from a separate machine.
+
 1. (one-time only) Set up the deploy user on the production server.
   * Create a user and give them a password.
   * Edit the /etc/ssh/sshd_config file to allow password authentication.
