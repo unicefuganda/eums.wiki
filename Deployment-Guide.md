@@ -13,12 +13,7 @@
 
 ### EUMS
 
-1. (one-time only) Set up the deploy user on the production server.
-  * Create a user and give them a password.
-  * Edit the /etc/ssh/sshd_config file to allow password authentication.
-  * Allow this user to run sudo on any command. Run 'sudo visudo' and add this line to the bottom of the file: 'deployuser ALL=(ALL) NOPASSWD:ALL' (without quotes).
-  * Reboot the machine for these changes to apply.
-2. Below are the environment variables that need to be set in order for a successful deployment. Note that for deploying from the CI server, the 'Secure Variable?' column refers to whether the variable needs to be set in the Secure Variable section of the 'Environment Variables' tab in the top level section for the pipeline. If you are not deploying EUMS from the CI server, disregard that column.
+The following environment variables that need to be set in order for a successful deployment. Note that for deploying from the CI server, the 'Secure Variable?' column refers to whether the variable needs to be set in the Secure Variable section of the 'Environment Variables' tab in the top level section for the pipeline. If you are not deploying EUMS from the CI server, disregard that column.
 
   | Variable Name | Secure Variable? | Explanation |
   | --- | --- | --- |
@@ -36,7 +31,13 @@
   | MAP_LONGITUDE | No | the longitude that represents the center longitude of your respective map |
   | MAP_LEVEL | No | this is the zoom level for your respective map; you can find zoom level explanations [here](http://wiki.openstreetmap.org/wiki/Zoom_levels) |
 
-3a. (Deploying from CI server) Set up a new pipeline for your production deploy.
+1. (one-time only) Set up the deploy user on the production server.
+  * Create a user and give them a password.
+  * Edit the /etc/ssh/sshd_config file to allow password authentication.
+  * Allow this user to run sudo on any command. Run 'sudo visudo' and add this line to the bottom of the file: 'deployuser ALL=(ALL) NOPASSWD:ALL' (without quotes).
+  * Reboot the machine for these changes to apply.
+
+2a. (Deploying from CI server) Set up a new pipeline for your production deploy.
   * Clone a previous production-like pipeline. Make sure the name reflects your new production deploy (e.g. 'eums-prod-uganda').
   * Update the environment variables in the pipeline's top level 'Environment Variables' tab. Refer to the above environment variables table.
   * Un-pause the pipeline. Kick off the first stage of the pipeline, 'fetch-artifacts'. Wait for this stage and the 'packaging' stage to complete.
@@ -47,7 +48,7 @@
     * Within the 'maps' directory, place your map GeoJSON file. This map GeoJSON file must be named 'districts.json'.
   * Kick off the 'deploy-qa' stage. This should take roughly 10-15 minutes, due to the current size of the Docker image.
 
-3b. (Deploying from non-CI server) Download the desired artifacts from the EUMS CI server to the machine from where you will deploy (which is different from the production server).
+2b. (Deploying from non-CI server) Download the desired artifacts from the EUMS CI server to the machine from where you will deploy (which is different from the production server).
   * Log in to http://41.210.128.38/, go to the desired eums-demo build, and go into the latest 'packaging' stage, and click on the 'packaging-job' job. There you will see a tab called 'Artifacts'.
   * Download all the items within the 'build' directory. Note that you will need to download all the files individually. Make sure that when everything is downloaded, you create the same directory structure that existed on the CI server (i.e. there is a build/ directory with a /deployment directory within it, as well as two files, 'eums_docker_image.tar' and 'install-image-eums.sh', etc.).
   * Make sure all the scripts are executable within the build/ and deployment/ directories.
