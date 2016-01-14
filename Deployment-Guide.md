@@ -15,8 +15,8 @@
 
 The following environment variables need to be set in order for a successful deployment. Note that for deploying from the CI server, the 'Secure Variable?' column refers to whether the variable needs to be set in the Secure Variable section of the 'Environment Variables' tab in the top level section for the pipeline. If you are not deploying EUMS from the CI server, disregard that column.
 
-  | Variable Name | Secure Variable? | Explanation |
-  | --- | --- | --- |
+| Variable Name | Secure Variable? | Explanation |
+| --- | --- | --- |
   | DEPLOY_USER | No | this is user name you set up in step 1 |
   | DEPLOY_HOST | No | this is the IP or hostname of the production server |
   | EUMS_HOST | No | this will be the hostname of the production server |
