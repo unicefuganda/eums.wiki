@@ -20,7 +20,7 @@
   | Middle Man / Sub-consignee Flow | SUB_CONSIGNEES |
   | End User Flow | END_USER |
   * **Important Note:** These exact label names are necessary for the EUMS application to work properly.
-3. These are the following environment variables that need to be set. Note that for deploying from the CI server, 'Secure Variable?' column refers to whether the variable needs to be set in the Secure Variable section or not in the environment variables section at the top level of that production pipeline:
+3. These are the following environment variables that need to be set. Note that for deploying from the CI server, 'Secure Variable?' column refers to whether the variable needs to be set in the Secure Variable section or not in the environment variables section at the top level of that production pipeline. If you are not deploying from the CI server, disregard that column.
 
   | Variable Name | Secure Variable? | Explanation |
   | --- | --- | --- |
