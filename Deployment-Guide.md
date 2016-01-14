@@ -18,7 +18,7 @@
   * Edit the /etc/ssh/sshd_config file to allow password authentication.
   * Allow this user to run sudo on any command. Run 'sudo visudo' and add this line to the bottom of the file: 'deployuser ALL=(ALL) NOPASSWD:ALL' (without quotes).
   * Reboot the machine for these changes to apply.
-3. These are the following environment variables that need to be set. Note that for deploying from the CI server, 'Secure Variable?' column refers to whether the variable needs to be set in the Secure Variable section or not in the environment variables section at the top level of that production pipeline. If you are not deploying from the CI server, disregard that column.
+3. Below are the environment variables that need to be set in order for a successful deployment. Note that for deploying from the CI server, the 'Secure Variable?' column refers to whether the variable needs to be set in the Secure Variable section of the 'Environment Variables' tab in the top level section for the pipeline. If you are not deploying EUMS from the CI server, disregard that column.
 
   | Variable Name | Secure Variable? | Explanation |
   | --- | --- | --- |
