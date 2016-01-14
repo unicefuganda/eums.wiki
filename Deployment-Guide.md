@@ -25,19 +25,18 @@
   | Variable Name | Secure Variable? | Explanation |
   | --- | --- | --- |
   | DEPLOY_USER | No | this is user name you set up in step 1 |
-  | DEPLOY_USER | No | this is user name you set up in step 1 |
-  | DEPLOY_USER | No | this is user name you set up in step 1 |
-  | DEPLOY_USER | No | this is user name you set up in step 1 |
-  | DEPLOY_USER | No | this is user name you set up in step 1 |
-  | DEPLOY_USER | No | this is user name you set up in step 1 |
-  | DEPLOY_USER | No | this is user name you set up in step 1 |
-  | DEPLOY_USER | No | this is user name you set up in step 1 |
-  | DEPLOY_USER | No | this is user name you set up in step 1 |
-  | DEPLOY_USER | No | this is user name you set up in step 1 |
-  | DEPLOY_USER | No | this is user name you set up in step 1 |
-  | DEPLOY_USER | No | this is user name you set up in step 1 |
-  | DEPLOY_USER | No | this is user name you set up in step 1 |
-  | DEPLOY_USER | No | this is user name you set up in step 1 |
+  | DEPLOY_HOST | No | this is the IP of the production server |
+  | EUMS_HOST | No | this will be the IP or hostname of the production server |
+  | DJANGO_SECRET_KEY | Yes | this should be set to a unique, unpredictable value |
+  | RAPIDPRO_API_TOKEN | Yes | this is the token that corresponds to the appropriate RapidPro account that the production server will be talking to |
+  | EMAIL_PASSWORD | Yes | we are unsure if this is necessary so can put a random placeholder here for now |
+  | VISION_USER | Yes | this is the user name you will use to sync the vision data |
+  | VISION_PASSWORD | Yes | this is the password you will use to sync the vision data |
+  | VISION_BUSINESS_AREA_CODE | No | this is the business area code you will use to sync the vision data |
+  | TIMEZONE | No | the time zone for your instance; you can find time zones [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) |
+  | MAP_LATITUDE | No | the latitude that represents the center latitude of your respective map |
+  | MAP_LONGITUDE | No | the longitude that represents the center longitude of your respective map |
+  | MAP_LEVEL | No | this is the zoom level for your respective map (countries are usually given a value of around 7 or 8 but this can vary depending on size of country); you can find zoom level explanations [here](http://wiki.openstreetmap.org/wiki/Zoom_levels) |
 
 3a. (Deploying from CI server) Set up a new pipeline for your production deploy.
   * Clone a previous production-like pipeline. Make sure name reflects your new production deploy.
