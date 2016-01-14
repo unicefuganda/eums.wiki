@@ -37,33 +37,24 @@
   | MAP_LEVEL | No | this is the zoom level for your respective map; you can find zoom level explanations [here](http://wiki.openstreetmap.org/wiki/Zoom_levels) |
 
 3a. (Deploying from CI server) Set up a new pipeline for your production deploy.
-  * Clone a previous production-like pipeline. Make sure name reflects your new production deploy.
-  * Update the environment variables in the pipeline's top level 'Environment Variables' tab.
+  * Clone a previous production-like pipeline. Make sure the name reflects your new production deploy.
+  * Update the environment variables in the pipeline's top level 'Environment Variables' tab. Refer to the above environment variables table.
+  * Un-pause the pipeline. Kick off the first stage of the pipeline, 'fetch-artifacts'. Wait for this stage and the 'packaging' stage to complete.
+  * Place the map in the appropriate directory.
+    * ssh into the CI server. Switch to the go user (sudo su - go)
+    * cd to the /var/lib/go-agent2/pipelines/<name of your new pipeline>/
+    * Create a 'maps' directory in this directory.
+    * Within the 'maps' directory, place your map GeoJSON file. This map GeoJSON file must be named 'districts.json'.
+  * Kick off the 'deploy-qa' stage. This should take roughly 10-15 minutes, due to the current size of the Docker image.
 
 3b. (Deploying from non-CI server) Download the desired artifacts from the EUMS CI server to the machine from where you will deploy (which is different from the production server).
   * Log in to http://41.210.128.38/, go to the desired eums-demo build, and go into the latest 'packaging' stage, and click on the 'packaging-job' job. There you will see a tab called 'Artifacts'.
   * Download all the items within the 'build' directory. Note that you will need to download all the files individually. Make sure that when everything is downloaded, you create the same directory structure that existed on the CI server (i.e. there is a build/ directory with a /deployment directory within it, as well as two files, 'eums_docker_image.tar' and 'install-image-eums.sh', etc.).
   * Make sure all the scripts are executable within the build/ and deployment/ directories.
-  * **Map Setup:** Create a folder with the name 'map' and put the map json file into it. Note that the map json file's name must be 'districts.json'. The 'map' directory should be at the same level as the 'build' directory.
-4. Set up the appropriate environment variables and run the deploy script.
-  * You will need to set the following environment variables that will be used when executing the script:
-     * **DEPLOY_USER** - this is user name you set up in step 1
-     * **DEPLOY_USER_PASSWORD** - this is the user's password you set up in step 1
-     * **DEPLOY_HOST** - this is the IP of the production server
-     * **EUMS_HOST** - this will be the IP or hostname of the production server
-     * **DJANGO_SECRET_KEY** - this should be set to a unique, unpredictable value (e.g. '3=$_20f=x$+*wp(xm07^8m-n=n2zy+w6hc7u985p@4$wad3q3t', but obviously do not use this one).
-     * **RAPIDPRO_API_TOKEN** - this is the token that corresponds to the appropriate RapidPro account that the production server will be talking to
-     * **EMAIL_PASSWORD** - we are unsure if this is necessary so can put a random placeholder here for now
-     * **VISION_USER** - this is the user name you will use to sync the vision data
-     * **VISION_PASSWORD** - this is the password you will use to sync the vision data
-     * **VISION_BUSINESS_AREA_CODE** - this is the business area code you will use to sync the vision data
-     * **TIMEZONE** - the time zone for your instance; you can find time zones [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
-     * **MAP_LATITUDE** - the latitude that represents the center latitude of your respective map
-     * **MAP_LONGITUDE** - the longitude that represents the center longitude of your respective map
-     * **MAP_LEVEL** - this is the zoom level for your respective map (countries are usually given a value of around 7 or 8 but this can vary depending on size of country); you can find zoom level explanations [here](http://wiki.openstreetmap.org/wiki/Zoom_levels)
+  * Now create a 'maps' directory at the same level as the build/ directory. Place your map GeoJSON file into this new map/ directory. This map GeoJSON file must be named 'districts.json'.
+  * Set up the appropriate environment variables and run the deploy script. Refer to the variables in the table in step #2.
   * Once environment variables are set, copy the build/deployment/deploy.sh file to your current directory (deploy.sh should be at the same level as build/ directory).
-  * Run deploy.sh
-  * This should take roughly 10-15 minutes, due to the current size of the Docker image.
+  * Run deploy.sh. This should take roughly 10-15 minutes, due to the current size of the Docker image.
 
 ## Troubleshooting
 
