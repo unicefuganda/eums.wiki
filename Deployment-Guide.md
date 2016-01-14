@@ -5,7 +5,8 @@
 1. Create a [RapidPro](https://app.rapidpro.io) account and get the API key for that account (you will need this key for the below provisioning steps). 
 2. Clone the appropriate flows from an existing RapidPro account and import them into your new account.
 3. Within each flow, make sure to point the Webhooks to the appropriate EUMS hostname (which is specified below in the provisioning steps).
-4. Make sure to apply the following labels to the corresponding flows:
+4. Make sure to apply the following labels to the corresponding flows (it is important to specify these correctly in order for the EUMS application to work):
+
   | Flow | Label Name |
   | ---- | --- |
   | IP Flow | IMPLEMENTING_PARTNER |
@@ -19,13 +20,6 @@
   * Edit the /etc/ssh/sshd_config file to allow password authentication.
   * Allow this user to run sudo on any command. Run 'sudo visudo' and add this line to the bottom of the file: 'deployuser ALL=(ALL) NOPASSWD:ALL' (without quotes).
   * Reboot the machine for these changes to apply.
- 
-  | Flow | Label Name |
-  | ---- | ---------- |
-  | IP Flow | IMPLEMENTING_PARTNER |
-  | Middle Man / Sub-consignee Flow | SUB_CONSIGNEES |
-  | End User Flow | END_USER |
-  * **Important Note:** These exact label names are necessary for the EUMS application to work properly.
 3. These are the following environment variables that need to be set. Note that for deploying from the CI server, 'Secure Variable?' column refers to whether the variable needs to be set in the Secure Variable section or not in the environment variables section at the top level of that production pipeline. If you are not deploying from the CI server, disregard that column.
 
   | Variable Name | Secure Variable? | Explanation |
