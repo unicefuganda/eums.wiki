@@ -37,7 +37,7 @@
   | MAP_LEVEL | No | this is the zoom level for your respective map; you can find zoom level explanations [here](http://wiki.openstreetmap.org/wiki/Zoom_levels) |
 
 3a. (Deploying from CI server) Set up a new pipeline for your production deploy.
-  * Clone a previous production-like pipeline. Make sure the name reflects your new production deploy.
+  * Clone a previous production-like pipeline. Make sure the name reflects your new production deploy (e.g. 'eums-prod-uganda').
   * Update the environment variables in the pipeline's top level 'Environment Variables' tab. Refer to the above environment variables table.
   * Un-pause the pipeline. Kick off the first stage of the pipeline, 'fetch-artifacts'. Wait for this stage and the 'packaging' stage to complete.
   * Place the map in the appropriate directory.
