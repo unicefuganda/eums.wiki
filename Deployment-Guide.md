@@ -44,7 +44,7 @@ Below are the steps for deploying EUMS. Follow the appropriate steps depending o
   * Update the environment variables in the pipeline's top level 'Environment Variables' tab. Refer to the above environment variables table. Save the new pipeline.
   * Place the new pipeline within the 'eums-prod' environment. You can do this via the 'Environments' menu item a the top of the page.
   * Un-pause the pipeline. Kick off the first stage of the pipeline, 'fetch-artifacts'. Wait for this stage and the 'packaging' stage to complete.
-  * Once that is complete, place the map in the appropriate directory.
+  * Once the 'packaging' stage is complete, place the map in the appropriate directory.
     * ssh into the CI server. Switch to the go user (sudo su - go)
     * cd to the /var/lib/go-agent2/pipelines/\<name of your new pipeline>/
     * Create a 'maps' directory in this directory.
