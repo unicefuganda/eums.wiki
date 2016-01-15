@@ -47,8 +47,8 @@ Below are the steps for deploying EUMS. Follow the appropriate steps depending o
   * Once the 'packaging' stage is complete, place the map in the appropriate directory.
     * ssh into the CI server. Switch to the go user (sudo su - go)
     * cd to the /var/lib/go-agent2/pipelines/\<name of your new pipeline>/
-    * Create a 'maps' directory in this directory.
-    * Within the 'maps' directory, place your map GeoJSON file. This map GeoJSON file must be named 'districts.json'.
+    * Create a 'map' directory in this directory.
+    * Within the 'map' directory, place your map GeoJSON file. This map GeoJSON file must be named 'districts.json'.
   * Kick off the 'deploy-qa' stage. This should take roughly 10-15 minutes, due to the current size of the Docker image.
 
 2b. (Deploying from non-CI server) Download the desired artifacts from the EUMS CI server to the machine from where you will deploy (which is different from the production server).
