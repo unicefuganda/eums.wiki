@@ -33,11 +33,14 @@ The following environment variables need to be set in order for a successful dep
 
 Below are the steps for deploying EUMS. Follow the appropriate steps depending on whether you are deploying EUMS using the Go CI server, or whether you are deploying from a separate machine.
 
-1. (one-time only) Set up the deploy user on the production server.
-  * Create a user and give them a password.
-  * Edit the /etc/ssh/sshd_config file to allow password authentication.
-  * Allow this user to run sudo on any command. Run 'sudo visudo' and add this line to the bottom of the file: 'deployuser ALL=(ALL) NOPASSWD:ALL' (without quotes).
-  * Reboot the machine for these changes to apply.
+1. (one-time only) Set up initial configuration for the production server.
+  * Create a user with a home directory (no password necessary).
+  * Allow remote access via public / private keys.
+    * Create or retrieve the public key for the machine you are deploying _from_.
+    * Copy this public key to the 'authorized_users' file within the the ~/.ssh/ directory on the production server.
+  * Allow this user to run sudo on any command. 
+    * Run 'sudo visudo' and add this line to the bottom of the file: 'deployuser ALL=(ALL) NOPASSWD:ALL' (without quotes).
+    * Reboot the machine for these changes to apply.
 
 2a. (Deploying from CI server) Set up a new pipeline for your production deploy.
   * Clone a previous production-like pipeline. Make sure the name reflects your new production deploy (e.g. 'eums-prod-uganda').
