@@ -38,9 +38,9 @@ Below are the steps for deploying EUMS. Follow the appropriate steps depending o
   * Allow remote access via public / private keys.
     * Create or retrieve the public key for the machine you are deploying _from_.
     * Copy this public key to a 'authorized_keys' file within the the /home/\<name-of-deploy-user>/.ssh/ directory on the production server.
-  * Allow this user to run sudo on any command. 
-    * Run 'sudo visudo' and add this line to the bottom of the file: 'deployuser ALL=(ALL) NOPASSWD:ALL' (without quotes).
-    * Reboot the machine for these changes to apply.
+  * Allow this user to run sudo on any command without a password. 
+    * Run 'sudo visudo'
+    * Add this line to the bottom of the file: 'deployuser ALL=(ALL) NOPASSWD:ALL' (without quotes)
 
 2a. (Deploying from CI server) Set up a new pipeline for your production deploy.
   * Clone a previous production-like pipeline. Make sure the name reflects your new production deploy (e.g. 'eums-prod-uganda').
