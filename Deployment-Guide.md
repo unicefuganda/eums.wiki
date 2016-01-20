@@ -33,7 +33,7 @@ The following environment variables need to be set in order for a successful dep
 
 Below are the steps for deploying EUMS. Follow the appropriate steps depending on whether you are deploying EUMS using the Go CI server, or whether you are deploying from a separate machine.
 
-1. (one-time only) Set up initial configuration for the production server.
+1. **(one-time only)** Set up initial configuration for the production server.
   * Create a user with a home directory (no password necessary).
   * Allow remote access via public / private keys.
     * Create or retrieve the public key for the machine you are deploying _from_.
@@ -43,10 +43,10 @@ Below are the steps for deploying EUMS. Follow the appropriate steps depending o
     * Add this line to the bottom of the file: 'deployuser ALL=(ALL) NOPASSWD:ALL' (without quotes)
 
 2a. (Deploying from CI server) Set up a new pipeline for your production deploy.
-  * (one-time only) Clone a previous production-like pipeline. Make sure the name reflects your new production deploy (e.g. 'eums-prod-uganda').
-  * (one-time only) Update the environment variables in the pipeline's top level 'Environment Variables' tab. Refer to the above environment variables table. Save the new pipeline.
-  * (one-time only) Place the new pipeline within the 'eums-prod' environment. You can do this via the 'Environments' menu item a the top of the page.
-  * (one-time only) Un-pause the pipeline. 
+  * **(one-time only)** Clone a previous production-like pipeline. Make sure the name reflects your new production deploy (e.g. 'eums-prod-uganda').
+  * **(one-time only)** Update the environment variables in the pipeline's top level 'Environment Variables' tab. Refer to the above environment variables table. Save the new pipeline.
+  * **(one-time only)** Place the new pipeline within the 'eums-prod' environment. You can do this via the 'Environments' menu item a the top of the page.
+  * **(one-time only)** Un-pause the pipeline. 
   * Kick off the first stage of the pipeline, 'fetch-artifacts'. Wait for this stage and the 'packaging' stage to complete.
   * Once the 'packaging' stage is complete, place the map in the appropriate directory.
     * ssh into the CI server. Switch to the go user (sudo su - go)
