@@ -17,7 +17,7 @@ The following environment variables need to be set in order for a successful dep
 
 | Variable Name | Secure Variable? | Explanation |
 | --- | --- | --- |
-| DEPLOY_USER | No | this is user name you set up in step 1 |
+| DEPLOY_USER | No | this is the deploy user you will set up in step 1 below |
 | DEPLOY_HOST | No | this is the IP or hostname of the production server |
 | EUMS_HOST | No | this will be the hostname of the production server |
 | DJANGO_SECRET_KEY | Yes | this should be set to a unique, unpredictable value |
@@ -34,7 +34,7 @@ The following environment variables need to be set in order for a successful dep
 Below are the steps for deploying EUMS. Follow the appropriate steps depending on whether you are deploying EUMS using the Go CI server, or whether you are deploying from a separate machine.
 
 1. **(one-time only)** Set up initial configuration for the production server.
-  * Create a user with a home directory (no password necessary).
+  * Create a deploy user with a home directory (no password necessary).
   * Allow remote access via public / private keys.
     * Create or retrieve the public key for the machine you are deploying _from_.
     * Copy this public key to a 'authorized_keys' file within the the /home/\<name-of-deploy-user>/.ssh/ directory on the production server.
