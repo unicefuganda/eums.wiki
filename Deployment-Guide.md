@@ -38,7 +38,7 @@ The following environment variables need to be set in order for a successful dep
 
 1. Make sure the system requirements of the new production server match the specs given [here](https://github.com/unicefuganda/eums/wiki/System-Requirements).
 
-2. Also, the expectation is that outside of the normal libraries that come installed with the OS, nothing else has been installed. For example, the initial deploy depends on PostgreSQL _**not**_ having been set up before a deployment (PostgreSQL is set up during the automated deployment).
+2. Also, the expectation is that outside of the normal libraries that come installed with the OS, nothing else has been installed. For example, the initial deploy depends on PostgreSQL _**not**_ having been set up yet (PostgreSQL is set up during the automated deployment).
 
 #### Deployment Steps
 
