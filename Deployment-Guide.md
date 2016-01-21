@@ -56,7 +56,7 @@ Below are the steps for deploying EUMS. Follow the appropriate steps depending o
 2a. (Deploying from CI server) Set up a new pipeline for your production deploy.
   * **(one-time only)** Clone a previous production-like pipeline. Make sure the name reflects your new production deploy (e.g. 'eums-prod-uganda').
   * **(one-time only)** Update the environment variables in the pipeline's top level 'Environment Variables' tab. Refer to the above environment variables table. Save the new pipeline.
-  * **(one-time only)** Place the new pipeline within the 'eums-prod' environment. You can do this via the 'Environments' menu item a the top of the page.
+  * **(one-time only)** Place the new pipeline within the 'eums-prod' environment. You can do this via the 'Environments' menu item at the top of the page.
   * **(one-time only)** Un-pause the pipeline. 
   * Kick off the first stage of the pipeline, 'fetch-artifacts'. Wait for this stage and the 'packaging' stage to complete.
   * Once the 'packaging' stage is complete, place the map in the appropriate directory.
