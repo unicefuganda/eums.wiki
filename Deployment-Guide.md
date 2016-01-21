@@ -47,7 +47,7 @@ Below are the steps for deploying EUMS. Follow the appropriate steps depending o
 1. **(one-time only)** Set up initial configuration for the production server.
   * Create a deploy user with a home directory (no password necessary).
   * Allow remote access via public / private keys.
-    * Create or retrieve the public key for the machine you are deploying _from_.
+    * Create or retrieve the public key for the user on the machine being deploying _from_.
     * Copy this public key to a 'authorized_keys' file within the the /home/\<name-of-deploy-user>/.ssh/ directory on the production server.
   * Allow this user to run sudo on any command without a password. 
     * Run 'sudo visudo'
