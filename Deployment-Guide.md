@@ -13,6 +13,8 @@
 
 ### EUMS
 
+## Environment Variables
+
 The following environment variables need to be set in order for a successful deployment. Note that for deploying from the CI server, the 'Secure Variable?' column refers to whether the variable needs to be set in the Secure Variable section of the 'Environment Variables' tab in the top level section for the pipeline. If you are not deploying EUMS from the CI server, disregard that column.
 
 | Variable Name | Secure Variable? | Explanation |
@@ -31,6 +33,8 @@ The following environment variables need to be set in order for a successful dep
 | MAP_LONGITUDE | No | the longitude that represents the center longitude of your respective map; use [this](http://teczno.com/squares/#6/1.41/32.00) tool to find the center longitude |
 | MAP_LEVEL | No | this is the zoom level for your respective map; use [this](http://teczno.com/squares/#6/1.41/32.00) tool to find the zoom level |
 | ADMIN_PASSWORD | Yes | this is the password for the EUMS super user for logging into the EUMS system after a deploy |
+
+## Deployment Steps
 
 Below are the steps for deploying EUMS. Follow the appropriate steps depending on whether you are deploying EUMS using the Go CI server, or whether you are deploying from a separate machine.
 
