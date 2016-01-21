@@ -27,7 +27,7 @@ The following environment variables need to be set in order for a successful dep
 | VISION_PASSWORD | Yes | this is the password you will use to sync the vision data |
 | VISION_BUSINESS_AREA_CODE | No | this is the business area code you will use to sync the vision data |
 | TIME_ZONE | No | the time zone for your instance; you can find time zones [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) |
-| MAP_LATITUDE | No | the latitude that represents the center latitude of your respective map use [this](https://github.com/unicefuganda/eums/blob/master/settingup-eums-maps.md) tool to find the center latitude |
+| MAP_LATITUDE | No | the latitude that represents the center latitude of your respective map; use [this](http://teczno.com/squares/#6/1.41/32.00) tool to find the center latitude |
 | MAP_LONGITUDE | No | the longitude that represents the center longitude of your respective map; [reference](https://github.com/unicefuganda/eums/blob/master/settingup-eums-maps.md) |
 | MAP_LEVEL | No | this is the zoom level for your respective map; [reference](https://github.com/unicefuganda/eums/blob/master/settingup-eums-maps.md) |
 | ADMIN_PASSWORD | Yes | this is the password for the EUMS super user for logging into the EUMS system after a deploy |
