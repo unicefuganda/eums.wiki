@@ -28,8 +28,8 @@ The following environment variables need to be set in order for a successful dep
 | VISION_BUSINESS_AREA_CODE | No | this is the business area code you will use to sync the vision data |
 | TIME_ZONE | No | the time zone for your instance; you can find time zones [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) |
 | MAP_LATITUDE | No | the latitude that represents the center latitude of your respective map; use [this](http://teczno.com/squares/#6/1.41/32.00) tool to find the center latitude |
-| MAP_LONGITUDE | No | the longitude that represents the center longitude of your respective map; [reference](https://github.com/unicefuganda/eums/blob/master/settingup-eums-maps.md) |
-| MAP_LEVEL | No | this is the zoom level for your respective map; [reference](https://github.com/unicefuganda/eums/blob/master/settingup-eums-maps.md) |
+| MAP_LONGITUDE | No | the longitude that represents the center longitude of your respective map; use [this](http://teczno.com/squares/#6/1.41/32.00) tool to find the center longitude |
+| MAP_LEVEL | No | this is the zoom level for your respective map; use [this](http://teczno.com/squares/#6/1.41/32.00) tool to find the zoom level |
 | ADMIN_PASSWORD | Yes | this is the password for the EUMS super user for logging into the EUMS system after a deploy |
 
 Below are the steps for deploying EUMS. Follow the appropriate steps depending on whether you are deploying EUMS using the Go CI server, or whether you are deploying from a separate machine.
@@ -54,6 +54,7 @@ Below are the steps for deploying EUMS. Follow the appropriate steps depending o
     * cd to the /var/lib/go-agent2/pipelines/\<name of your new pipeline>/
     * Create a 'map' directory in this directory.
     * Within the 'map' directory, place your map GeoJSON file. This map GeoJSON file must be named 'districts.json'.
+    * Make sure your map environment variables are correctly set. Use [this](http://teczno.com/squares/#6/1.41/32.00) tool to find the appropriate latitude, longitude, and zoom level.
   * Kick off the 'deploy-qa' stage. This should take roughly 10-15 minutes, due to the current size of the Docker image.
 
 2b. (Deploying from non-CI server) Download the desired artifacts from the EUMS CI server to the machine from where you will deploy (which is different from the production server).
