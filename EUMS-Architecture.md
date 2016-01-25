@@ -1,6 +1,6 @@
 ## Architecture Diagrams
 
-![EUMS Context Diagram](https://raw.githubusercontent.com/unicefuganda/eums/master/docs/eums-context-diagram.png)
+![EUMS Context Diagram](https://github.com/unicefuganda/eums/blob/arch-diagram-playground/docs/eums-context-diagram.png)
 
 ![EUMS System Architecture Diagram](https://raw.githubusercontent.com/unicefuganda/eums/master/docs/eums-system-architecture-diagram.png)
 
