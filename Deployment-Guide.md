@@ -27,8 +27,7 @@ The following environment variables need to be set in order for a successful dep
 | EMAIL_PASSWORD | Yes | we are unsure if this is necessary so can put a random placeholder here for now |
 | VISION_USER | Yes | this is the user name you will use to sync the vision data |
 | VISION_PASSWORD | Yes | this is the password you will use to sync the vision data |
-| VISION_BUSINESS_AREA_CODE | No | this is the business area code you will use to sync the vision data |
-| VISION_PURCHASE_GROUP_CODE | No | this is the purchase group code you will use to sync the vision data  |
+| VISION_BUSINESS_AREA_CODE | No | this is the business area code you will use to sync the vision data |a  |
 | TIME_ZONE | No | the time zone for your instance; you can find time zones [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) |
 | MAP_LATITUDE | No | the latitude that represents the center latitude of your respective map; use [this](http://teczno.com/squares/#6/1.41/32.00) tool to find the center latitude |
 | MAP_LONGITUDE | No | the longitude that represents the center longitude of your respective map; use [this](http://teczno.com/squares/#6/1.41/32.00) tool to find the center longitude |
