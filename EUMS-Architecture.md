@@ -1,4 +1,10 @@
+## Architecture Diagrams
+
+### EUMS Context Diagram
+
 ![EUMS Context Diagram](https://raw.githubusercontent.com/unicefuganda/eums/master/docs/eums-context-diagram.png)
+
+### EUMS System Architecture Diagram
 
 ![EUMS System Architecture Diagram](https://raw.githubusercontent.com/unicefuganda/eums/master/docs/eums-system-architecture-diagram.png)
 
