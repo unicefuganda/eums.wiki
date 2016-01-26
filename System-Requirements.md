@@ -19,7 +19,7 @@ The recommended system requirements should provide sufficient resources to make 
 
 The web pages devoted to the home page (dashboard with the map) and the report screens, are two areas that will see response time increase as more users create distributions / use the system. Although performance could be better on these screens, we do make sure to give the user an indication that the page is loading (via a spinner) so they don't get the impression that nothing is happening. Moving forward, we will try to utilize what we've done for the Supply Efficiency Report screen, which uses ElasticSearch. ElasticSearch provides us a way to not worry about complicated joins in our data model, but rather have an appropriate structure to the data upfront before a user goes to one of these web pages. By the end of Phase 2, not all screens will be using ElasticSearch, but some important ones will be, which will improve performance for those screens. For those web pages that will not be using ElasticSearch by the time Phase 2 is done, the setup of ElasticSearch can be leveraged down the line in future phases.
 
-## Recommended process configurations
+## Process configurations
 
 Note that these processes are managed by [Supervisor](http://supervisord.org/).
 
