@@ -11,8 +11,30 @@ Scaling should be determined by the usage of the system over time. Note that for
 
 Just as with the separate processes and applications that make up the EUMS application, basic monitoring should be put in place by system administrators to create alerts when RAM or storage reaches a certain threshold. This is not necessarily an indicator that RAM or storage needs to be increased immediately, but rather an informative indicator that if usage of that system continues to grow, there will need to be a need to increase the RAM and/or storage. This may require the EUMS system to go down for a period of time (hopefully not too long) in order to increase storage capacity and/or RAM on the given machine, or worst case, deploy the EUMS application to a newer, beefier box (whose new specs represent the findings of monitoring the RAM / storage thresholds), and copy over the necessary data to this new box.
 
+In summary, the recommendation for scaling each EUMS instance is to do it vertically, depending on the experience as the system is used more often and by more users. When starting a new EUMS instance for a particular country, consider adding more resources to the recommended server specs to avoid future vertical scaling. However, note that at the time of this writing, the recommended specs should be sufficient for the EUMS system completed for Phase II.
+
 ## Performance
 
 The recommended system requirements should provide sufficient resources to make sure performance is not hindered by the server specs (RAM, CPU, and storage capacity). However, it is important to note that as the application grows, there are some application-specific performance areas that should be noted.
 
 The web pages devoted to the home page (dashboard with the map) and the report screens, are two areas that will see response time increase as more users create distributions / use the system. Although performance could be better on these screens, we do make sure to give the user an indication that the page is loading (via a spinner) so they don't get the impression that nothing is happening. Moving forward, we will try to utilize what we've done for the Supply Efficiency Report screen, which uses ElasticSearch. ElasticSearch provides us a way to not worry about complicated joins in our data model, but rather have an appropriate structure to the data upfront before a user goes to one of these web pages. By the end of Phase 2, not all screens will be using ElasticSearch, but some important ones will be, which will improve performance for those screens. For those web pages that will not be using ElasticSearch by the time Phase 2 is done, the setup of ElasticSearch can be leveraged down the line in future phases.
+
+## Recommended configurations
+
+Note that these processes are managed by (Supervisor)[http://supervisord.org/]
+
+#### Postgres
+
+Although the number of deliveries and VISION imported data will increase over time, there is not a need to overly complicate the setup of the PostgreSQL database. Currently, the following settings are important to note (these would both require a restart of the database if changed):
+
+* Max Connections: 100 - this refers to the number of client connections allowed to the database.
+* Shared Buffers: 128MB - this refers to the amount of shared memory used by the database server.
+
+#### nginx
+
+#### uWSGI
+
+#### Celery
+
+#### ElasticSearch
+
