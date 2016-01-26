@@ -21,7 +21,7 @@ The web pages devoted to the home page (dashboard with the map) and the report s
 
 ## Recommended configurations
 
-Note that these processes are managed by (Supervisor)[http://supervisord.org/]
+Note that these processes are managed by [Supervisor](http://supervisord.org/).
 
 #### Postgres
 
