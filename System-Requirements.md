@@ -25,10 +25,10 @@ Note that these processes are managed by [Supervisor](http://supervisord.org/).
 
 #### Postgres
 
-Although the number of deliveries and VISION imported data will increase over time, there is not a need to overly complicate the setup of the PostgreSQL database. Currently, the following settings are important to note (these would both require a restart of the database if changed):
+Although the number of deliveries and VISION imported data will increase over time, there is not a need to overly complicate the setup of the PostgreSQL database. Currently, the following settings are important to note, along with their current value (these would both require a restart of the database if changed):
 
-* Max Connections: 100 - this refers to the number of client connections allowed to the database.
-* Shared Buffers: 128MB - this refers to the amount of shared memory used by the database server.
+* **Max Connections**: 100 - this refers to the number of client connections allowed to the database.
+* **Shared Buffers**: 128MB - this refers to the amount of shared memory used by the database server.
 
 #### nginx
 
