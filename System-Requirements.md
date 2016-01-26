@@ -30,7 +30,13 @@ Although the number of deliveries and VISION imported data will increase over ti
 * **Max Connections**: 100 - this refers to the number of client connections allowed to the database.
 * **Shared Buffers**: 128MB - this refers to the amount of shared memory that can be used by the database server.
 
-#### nginx
+#### NGINX
+
+The NGINX configuration depends on the expected amount of traffic on the EUMS site. Out of the box, the NGINX configuration is fairly optimized compared to other web servers. With each EUMS instance having its own set of resources for each country, the number of requests per second hitting the site should not reach the level of what can be considered high traffic sites. The following configuration settings are some of the more important and are set currently upon deployment of the EUMS system:
+
+* **worker_processes** - 4
+* **worker_connections** - 1024 - Note that this depends on the OS's 'open file' limit to be set high enough.
+* **keepalive_timeout** - 65
 
 #### uWSGI
 
