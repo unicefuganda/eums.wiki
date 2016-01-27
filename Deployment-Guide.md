@@ -62,12 +62,13 @@ On the Go Release Management server ...
 3. Place the new pipeline within the 'eums-prod' environment. You can do this via the 'Environments' menu item at the top of the page. (This allows a dedicated agent to pick and execute production deploys.)
 4. Un-pause the pipeline. 
 5. Kick off the first stage of the pipeline, 'fetch-artifacts'. Wait for this stage and the 'packaging' stage to complete.
-6. Once the 'packaging' stage is complete, place the map in the appropriate directory.
-    * ssh into the CI server. Switch to the go user (sudo su - go)
-    * cd to the /var/lib/go-agent2/pipelines/\<name of your new pipeline>/
-    * Create a 'map' directory in this directory.
-    * Within the 'map' directory, place your map GeoJSON file. This map GeoJSON file must be named 'districts.json'.
-    * **Reminder:** Ensure your map environment variables are set correctly. This [tool](http://teczno.com/squares/#6/1.41/32.00) provides a way to find the appropriate latitude, longitude, and zoom level of your map for EUMS.
+6. Once the 'packaging' stage is complete, place the GeoJSON map in the appropriate directory through the following steps: 
+  * **See the [map reference](https://github.com/unicefuganda/eums/wiki/Map-Reference) to understand what is needed for obtaining the appropriate GeoJSON map file.**
+  * ssh into the CI server. Switch to the go user (sudo su - go)
+  * cd to the /var/lib/go-agent2/pipelines/\<name of your new pipeline>/
+  * Create a 'map' directory in this directory.
+  * Within the 'map' directory, place your map GeoJSON file. This map GeoJSON file must be named 'districts.json'.
+  * **Reminder:** Ensure your map environment variables are set correctly. This [tool](http://teczno.com/squares/#6/1.41/32.00) provides a way to find the appropriate latitude, longitude, and zoom level of your map for EUMS.
 7. Kick off the 'deploy' stage. This should take roughly 20-30 minutes.
 
 For doing subsequent upgrades to the production server, repeat steps 5) through 7).
