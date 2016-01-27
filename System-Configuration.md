@@ -9,11 +9,13 @@ The following is the recommended server specs when deploying a new EUMS instance
 
 ## Scaling considerations
 
-Scaling should be determined by the usage of the system over time. Note that for Phase 2, we are going to be deploying separate instances for separate countries, so there is no need at this time to scale for multi-tenancy. However, should there be a need to scale EUMS for even particular instances, this should focus on both the RAM usage at peak times, as well as overall storage capacity.
+Scaling should be determined by the usage of the system over time. Note that for Phase II, we are going to be deploying separate instances for separate countries, so there is no need at this time to scale for multi-tenancy. However, should there be a need to scale EUMS for even particular instances, this should focus on both the RAM usage at peak times, as well as overall storage capacity.
 
-Just as with the separate processes and applications that make up the EUMS application, basic monitoring should be put in place by system administrators to create alerts when RAM or storage reaches a certain threshold. This is not necessarily an indicator that RAM or storage needs to be increased immediately, but rather an informative indicator that if usage of that system continues to grow, there will need to be a need to increase the RAM and/or storage. This may require the EUMS system to go down for a period of time (hopefully not too long) in order to increase storage capacity and/or RAM on the given machine, or worst case, deploy the EUMS application to a newer, beefier box (whose new specs represent the findings of monitoring the RAM / storage thresholds), and copy over the necessary data to this new box.
+Just as with the separate processes and applications that make up the EUMS application, basic monitoring will be put in place to create notifications when certain process issues arise. This is not necessarily an indicator that RAM or storage needs to be increased immediately, but rather an informative indicator that if usage of that system continues to grow, there will need to be a need to increase the RAM and/or storage. This may require the EUMS system to go down for a period of time (hopefully not too long) in order to increase storage capacity and/or RAM on the given machine, or worst case, deploy the EUMS application to a newer, beefier box (whose new specs represent the findings of monitoring the RAM / storage thresholds), and copy over the necessary data to this new box.
 
 In summary, the recommendation for scaling each EUMS instance is to do it vertically, depending on the experience as the system is used more often and by more users. When starting a new EUMS instance for a particular country, consider adding more resources to the recommended server specs to avoid future vertical scaling. However, note that at the time of this writing, the recommended specs should be sufficient for the EUMS system completed for Phase II.
+
+## Monitoring
 
 ## Performance
 
