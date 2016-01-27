@@ -42,11 +42,7 @@ The following environment variables need to be set in order for a successful dep
 
 #### Deployment Steps
 
-Deployment is currently done using the Go Release Management system. Below are the steps for deploying EUMS, both for an initial deploy to a new machine and for subsequent upgrade deploys to an existing machine.
-
-##### Initial Deploy
-
-The following steps are necessary for deploying to a machine for the first time. Please note the prerequisites above before executing these steps.
+Deployment is currently done using the Go Release Management system. Below are the steps for deploying EUMS to production. Note that the steps for the production server only need to be done once, as well as a few of the initial steps for the Go Release Management server.
 
 On the new production server ...
 
