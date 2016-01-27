@@ -1,8 +1,6 @@
 ## Diagrams
 
-### Context
-
-![EUMS Context Diagram - small](https://github.com/unicefuganda/eums/blob/master/docs/eums-context-diagram.png)
+![EUMS Context Diagram](https://raw.githubusercontent.com/unicefuganda/eums/arch-diagram-playground/docs/eums-diagram-context.png)
 
 ### Architecture
 
