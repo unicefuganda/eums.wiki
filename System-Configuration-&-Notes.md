@@ -13,6 +13,8 @@ Scaling will be determined by the usage of the system over time. Note that for P
 
 Note that scaling each EUMS instance will need to be done vertically. Before provisioning a new EUMS instance for a particular country, if you feel that your user base will be exponentially larger than a normal EUMS instance, then consider adding more resources. However, note that at the time of this writing, the recommended specs should be sufficient for the EUMS system completed for Phase II. Also, before adding resources to the machine to improve performance, make sure that the lack of these resources is in fact the reason for bad performance.
 
+From a database perspective, the number of entities needed within the EUMS system will not be high enough to consider going above and beyond the normal database configuration. Please see the database configuration section below for more details. However, do note that as with any production system, backups are essential to any recovery needed, so the space needed for this should be taken into account by the support team.
+
 ## Monitoring
 
 Before the end of Phase II, basic monitoring will be put in place for all processes running under Supervisor. These include:
