@@ -55,7 +55,7 @@ The NGINX configuration depends on the expected amount of traffic on the EUMS si
 * **worker_connections** - 1024 - b/c of the way browsers communicate with web servers, this usually means ~500 requests can be handled per worker process.
 * **keepalive_timeout** - 65
 * **client_body_buffer_size** - 32k
-* ** client_max_body_size** - currently EUMS uploads files, but they are no bigger than 1M, so as long as this setting is sufficient for that.
+* **client_max_body_size** - currently EUMS uploads files, but they are no bigger than 1M, so as long as this setting is sufficient for that.
 
 #### uWSGI
 
