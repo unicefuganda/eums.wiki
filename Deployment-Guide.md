@@ -36,7 +36,7 @@ The following environment variables need to be set in order for a successful dep
 
 #### Prerequisites
 
-1. Make sure the system requirements of the new production server match the specs given [here](https://github.com/unicefuganda/eums/wiki/System-Requirements).
+1. Make sure the system requirements of the new production server meet the ones given [here](https://github.com/unicefuganda/eums/wiki/System-Configuration-&-Notes).
 2. Also, the expectation is that outside of the normal libraries that come installed with the OS, nothing else has been installed. For example, the initial deploy depends on PostgreSQL _**not**_ having been set up yet (PostgreSQL is set up during the automated deployment).
 3. Obtain the appropriate GeoJSON map file for your EUMS instance. Refer to the [map reference](https://github.com/unicefuganda/eums/wiki/Map-Reference) to understand what is needed for obtaining the appropriate GeoJSON map file.
 
