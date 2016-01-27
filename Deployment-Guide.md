@@ -29,17 +29,15 @@ The following environment variables need to be set in order for a successful dep
 | VISION_PASSWORD | Yes | this is the password you will use to sync the vision data |
 | VISION_BUSINESS_AREA_CODE | No | this is the business area code you will use to sync the vision data |a  |
 | TIME_ZONE | No | the time zone for your instance; you can find time zones [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) |
-| MAP_LATITUDE | No | the latitude that represents the center latitude of your respective map |
-| MAP_LONGITUDE | No | the longitude that represents the center longitude of your respective map |
-| MAP_LEVEL | No | this is the zoom level for your respective map |
+| MAP_LATITUDE | No | the latitude that represents the center latitude of your respective map; see [map reference](https://github.com/unicefuganda/eums/wiki/Map-Reference) |
+| MAP_LONGITUDE | No | the longitude that represents the center longitude of your respective map; see [map reference](https://github.com/unicefuganda/eums/wiki/Map-Reference) |
+| MAP_LEVEL | No | this is the zoom level for your respective map; see [map reference](https://github.com/unicefuganda/eums/wiki/Map-Reference) |
 | ADMIN_PASSWORD | Yes | this is the password for the EUMS super user for logging into the EUMS system after a deploy |
 
 #### Prerequisites
 
 1. Make sure the system requirements of the new production server match the specs given [here](https://github.com/unicefuganda/eums/wiki/System-Requirements).
-
 2. Also, the expectation is that outside of the normal libraries that come installed with the OS, nothing else has been installed. For example, the initial deploy depends on PostgreSQL _**not**_ having been set up yet (PostgreSQL is set up during the automated deployment).
-
 3. Obtain the appropriate GeoJSON map file for your EUMS instance. Refer to the [map reference](https://github.com/unicefuganda/eums/wiki/Map-Reference) to understand what is needed for obtaining the appropriate GeoJSON map file.
 
 #### Deployment Steps
@@ -56,7 +54,6 @@ On the new production server ...
     * Run 'sudo visudo'
     * Add this line to the bottom of the file: 'deployuser ALL=(ALL) NOPASSWD:ALL' (without quotes)
 
-
 On the Go Release Management server ...
 
 1. Clone a previous production-like pipeline. Make sure the name reflects your new production deploy (e.g. 'eums-prod-uganda').
@@ -64,12 +61,11 @@ On the Go Release Management server ...
 3. Place the new pipeline within the 'eums-prod' environment. You can do this via the 'Environments' menu item at the top of the page. (This allows a dedicated agent to pick and execute production deploys.)
 4. Un-pause the pipeline. 
 5. Kick off the first stage of the pipeline, 'fetch-artifacts'. Wait for this stage and the 'packaging' stage to complete.
-6. Once the 'packaging' stage is complete, place the GeoJSON map in the appropriate directory through the following steps: 
-  * ssh into the CI server. Switch to the go user (sudo su - go)
+6. Once the 'packaging' stage is complete, place the GeoJSON map in the appropriate directory on the Go server through the following steps: 
+  * ssh into the Go server. Switch to the go user (sudo su - go)
   * cd to the /var/lib/go-agent2/pipelines/\<name of your new pipeline>/
   * Create a 'map' directory in this directory.
   * Within the 'map' directory, place your map GeoJSON file. This map GeoJSON file must be named 'districts.json'.
-  * **Reminder:** Ensure your map environment variables are set correctly. This [tool](http://teczno.com/squares/#6/1.41/32.00) provides a way to find the appropriate latitude, longitude, and zoom level of your map for EUMS.
 7. Kick off the 'deploy' stage. This should take roughly 20-30 minutes.
 
 For doing subsequent upgrades to the production server, repeat steps 5) through 7).
