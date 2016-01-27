@@ -17,6 +17,8 @@ From a database perspective, the number of entities needed within the EUMS syste
 
 ## Monitoring
 
+_This section is still a work in progress. We are looking at utilizing Sentry for some or all of our monitoring needs._
+
 Before the end of Phase II, basic monitoring will be put in place for all processes running under Supervisor. These include:
 
 * The EUMS application (uWSGI)
