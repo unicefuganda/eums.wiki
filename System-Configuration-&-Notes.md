@@ -9,9 +9,9 @@ The following is the recommended server specs when deploying a new EUMS instance
 
 ## Scaling considerations
 
-Scaling should be determined by the usage of the system over time. Note that for Phase II, we are going to be deploying separate instances for separate countries, so there is no need at this time to scale for multi-tenancy. However, should there be a need to scale EUMS for even particular instances, this should focus on both the RAM usage at peak times, as well as overall storage capacity.
+Scaling will be determined by the usage of the system over time. Note that for Phase II, we are going to be deploying separate instances for separate countries, so there is no need at this time to scale for multi-tenancy. However, should there be a need to scale EUMS for even particular instances, this should focus on both the RAM usage at peak times, as well as overall storage capacity.
 
-Note that scaling each EUMS instance will be done vertically, depending on the experience as the system is used more often and by more users. When starting a new EUMS instance for a particular country, consider adding more resources to the recommended server specs to avoid future vertical scaling. However, note that at the time of this writing, the recommended specs should be sufficient for the EUMS system completed for Phase II.
+Note that scaling each EUMS instance will need to be done vertically. Before provisioning a new EUMS instance for a particular country, if you feel that your user base will be exponentially larger than a normal EUMS instance, then consider adding more resources. However, note that at the time of this writing, the recommended specs should be sufficient for the EUMS system completed for Phase II. Also, before adding resources to the machine to improve performance, make sure that the lack of these resources is in fact the reason for bad performance.
 
 ## Monitoring
 
