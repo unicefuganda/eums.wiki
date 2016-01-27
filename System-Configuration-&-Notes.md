@@ -15,7 +15,7 @@ Note that scaling each EUMS instance will be done vertically, depending on the e
 
 ## Monitoring
 
-Before the end of Phase 2, basic monitoring will be put in place for all processes running under Supervisor. These include:
+Before the end of Phase II, basic monitoring will be put in place for all processes running under Supervisor. These include:
 
 * The EUMS application (uWSGI)
 * The EUMS main database (PostgreSQL)
@@ -26,13 +26,13 @@ Before the end of Phase 2, basic monitoring will be put in place for all process
 * The ElasticSearch process
 * The web server (nginx)
 
-When one of these applications or processes goes down, basic notifications will be sent to appropriate administrators for that EUMS instance. With the given Supervisor logs, an administrator can then diagnose the issue and fix accordingly. Note that by the end of Phase 2, we do not foresee this having to occur often, but when issues do come up, then this is the way to address them for now.
+When one of these applications or processes goes down, basic notifications will be sent to appropriate administrators for that EUMS instance. With the given Supervisor logs, an administrator can then diagnose the issue and fix accordingly. Note that by the end of Phase II, we do not foresee this having to occur often, but when issues do come up, then this is the way to address them for now.
 
 ## Performance
 
 The recommended system requirements should provide sufficient resources to make sure performance is not hindered by the server specs (RAM, CPU, and storage capacity). However, it is important to note that as the application grows, there are some application-specific performance areas that should be noted.
 
-The web pages devoted to the home page (dashboard with the map) and the report screens, are two areas that will see response time increase as more users create distributions / use the system. Although performance could be better on these screens, we do make sure to give the user an indication that the page is loading (via a spinner) so they don't get the impression that nothing is happening. Moving forward, we will try to utilize what we've done for the Supply Efficiency Report screen, which uses ElasticSearch. ElasticSearch provides us a way to not worry about complicated joins in our data model, but rather have an appropriate structure to the data upfront before a user goes to one of these web pages. By the end of Phase 2, not all screens will be using ElasticSearch, but some important ones will be, which will improve performance for those screens. For those web pages that will not be using ElasticSearch by the time Phase 2 is done, the setup of ElasticSearch can be leveraged down the line in future phases.
+The web pages devoted to the home page (dashboard with the map) and the report screens, are two areas that will see response time increase as more users create distributions / use the system. Although performance could be better on these screens, we do make sure to give the user an indication that the page is loading (via a spinner) so they don't get the impression that nothing is happening. Moving forward, we will try to utilize what we've done for the Supply Efficiency Report screen, which uses ElasticSearch. ElasticSearch provides us a way to not worry about complicated joins in our data model, but rather have an appropriate structure to the data upfront before a user goes to one of these web pages. By the end of Phase II, not all screens will be using ElasticSearch, but some important ones will be, which will improve performance for those screens. For those web pages that will not be using ElasticSearch by the time Phase II is done, the setup of ElasticSearch can be leveraged down the line in future phases.
 
 ## Process configurations
 
