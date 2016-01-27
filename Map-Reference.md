@@ -1,7 +1,10 @@
-Setting up a EUMS map for a new country.
----
+In order to use a country's map within EUMS, the following information is needed:
 
-This guide is specifically for setting up a map for new country within the EUMS system. For details on how to setup the EUMS project in general, please refer to the main project [README] (https://github.com/unicefuganda/eums).
+* A GeoJSON map that is under 500K in size, ideally created from OpenStreetMaps.
+* The center coordinates of the map based on the WGS 84 coordinate system (this is what is used by OpenStreetMaps).
+* The zoom level for the map, which will determine how it fits within the EUMS dashboard page.
+
+This document is a reference document to help obtain this information.
 
 #### 1. Prerequisites
 
