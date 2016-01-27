@@ -23,4 +23,4 @@ This document is a reference document to help obtain this information.
 * One of these tools is on the website [teczno.com](http://teczno.com/squares/#7.25/1.280/33.350). Note the following about this particular tool: 
   * This particular link shows you the appropriate positioning for Uganda in order for it to show up correctly within EUMS.
   * The map zoom level, latitude, and longitude can be found on the URL respectively.
-  * You can use this tool to drag and zoom the map to the appropriate section of the world you need.
+  * You can use this tool to drag and zoom the map to the appropriate section of the world you need. You can also change the URL to trial and error different combinations.
