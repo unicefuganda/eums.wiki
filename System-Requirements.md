@@ -42,18 +42,22 @@ The NGINX configuration depends on the expected amount of traffic on the EUMS si
 
 #### uWSGI
 
+_Coming Soon_
+
+
 #### Celery
 
-Celery is used for handling background processes within the EUMS app. The types of tasks that Celery handles includes the following (among others):
+Celery is used for handling background processes within the EUMS app. This allows the user to continue using the system without waiting for tasks that either take a long time or tasks that do not need to be completed immediately. The types of tasks that Celery handles includes the following (among others):
 
 * Syncing data from VISION
 * Syncing ElasticSearch
 * Handling communication between EUMS and RapidPro (e.g. delivery creation)
 * Exporting reports in CSV
 
-The celery configuration needs to both handle normal Celery tasks, as well as periodic tasks. For the periodic tasks, a Celery beat schedule is used, and only one instance of this beat worker should be running or else you will have multiple workers handling the same task. For the normal tasks, the default configuration is sufficient, which creates a concurrent number of workers depending on the number of CPUs available on the machine. **Based on the minimum system requirements, you should have at least 2 celery workers running for normal tasks, and one more running for periodic tasks.**
-
+The Celery configuration needs to both handle normal tasks, as well as periodic tasks. For the periodic tasks, a Celery beat schedule is used, and only one instance of this beat worker should be running or else you will have multiple workers handling the same task. For the normal tasks, the default configuration is sufficient, which creates a concurrent number of workers depending on the number of CPUs available on the machine. **Based on the minimum system requirements, you should have at least 2 celery workers running for normal tasks, and one more running for periodic tasks.**
 
 
 #### ElasticSearch
+
+_Coming Soon_
 
