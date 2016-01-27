@@ -40,6 +40,8 @@ The following environment variables need to be set in order for a successful dep
 
 2. Also, the expectation is that outside of the normal libraries that come installed with the OS, nothing else has been installed. For example, the initial deploy depends on PostgreSQL _**not**_ having been set up yet (PostgreSQL is set up during the automated deployment).
 
+3. Obtain the appropriate GeoJSON map file for your EUMS instance. Refer to the [map reference](https://github.com/unicefuganda/eums/wiki/Map-Reference) to understand what is needed for obtaining the appropriate GeoJSON map file.
+
 #### Deployment Steps
 
 Deployment is currently done using the Go Release Management system. Below are the steps for deploying EUMS to production. Note that the steps for the production server only need to be done once, as well as a few of the initial steps for the Go Release Management server.
@@ -63,7 +65,6 @@ On the Go Release Management server ...
 4. Un-pause the pipeline. 
 5. Kick off the first stage of the pipeline, 'fetch-artifacts'. Wait for this stage and the 'packaging' stage to complete.
 6. Once the 'packaging' stage is complete, place the GeoJSON map in the appropriate directory through the following steps: 
-  * **See the [map reference](https://github.com/unicefuganda/eums/wiki/Map-Reference) to understand what is needed for obtaining the appropriate GeoJSON map file.**
   * ssh into the CI server. Switch to the go user (sudo su - go)
   * cd to the /var/lib/go-agent2/pipelines/\<name of your new pipeline>/
   * Create a 'map' directory in this directory.
