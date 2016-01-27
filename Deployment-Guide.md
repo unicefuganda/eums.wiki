@@ -42,7 +42,7 @@ The following environment variables need to be set in order for a successful dep
 
 #### Deployment Steps
 
-Below are the steps for deploying EUMS. Follow the appropriate steps depending on whether you are deploying EUMS using the Go CI server, or whether you are deploying from a separate machine.
+Deployment is currently done via the Go Release Management system. Below are the steps for deploying EUMS:
 
 1. **(one-time only)** Set up initial configuration for the production server.
   * Create a deploy user with a home directory (no password necessary).
@@ -66,22 +66,3 @@ Below are the steps for deploying EUMS. Follow the appropriate steps depending o
     * Within the 'map' directory, place your map GeoJSON file. This map GeoJSON file must be named 'districts.json'.
     * **Reminder:** Ensure your map environment variables are set correctly. This [tool](http://teczno.com/squares/#6/1.41/32.00) provides a way to find the appropriate latitude, longitude, and zoom level of your map for EUMS.
   * Kick off the 'deploy-qa' stage. This should take roughly 10-15 minutes, due to the current size of the Docker image.
-
-2b. (Deploying from non-CI server) Download the desired artifacts from the EUMS CI server to the machine from where you will deploy (which is different from the production server).
-  * Log in to http://41.210.128.38/, go to the desired eums-demo build, and go into the latest 'packaging' stage, and click on the 'packaging-job' job. There you will see a tab called 'Artifacts'.
-  * Download all the items within the 'build' directory. Note that you will need to download all the files individually. Make sure that when everything is downloaded, you create the same directory structure that existed on the CI server (i.e. there is a build/ directory with a /deployment directory within it, as well as two files, 'eums_docker_image.tar' and 'install-image-eums.sh', etc.).
-  * Make sure all the scripts are executable within the build/ and deployment/ directories.
-  * Now create a 'maps' directory at the same level as the build/ directory. Place your map GeoJSON file into this new map/ directory. This map GeoJSON file must be named 'districts.json'.
-  * Set up the appropriate environment variables and run the deploy script. Refer to the variables in the table in step #2.
-  * Once environment variables are set, copy the build/deployment/deploy.sh file to your current directory (deploy.sh should be at the same level as build/ directory).
-  * Run deploy.sh. This should take roughly 10-15 minutes, due to the current size of the Docker image.
-
-## Troubleshooting
-
-Elastic Search is necessary for some of the report pages to function properly. If you find it is not running properly on the production server, this could be because it did not get re-indexed properly on the deploy. To fix this, ssh into the Docker container and follow these steps:
-
-```
-cd /opt/app/eums
-source ~/.virtualenvs/eums/bin/activate
-python manage.py shell_plus < eums/elasticsearch/run_sync.py
-```
