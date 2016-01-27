@@ -42,27 +42,36 @@ The following environment variables need to be set in order for a successful dep
 
 #### Deployment Steps
 
-Deployment is currently done via the Go Release Management system. Below are the steps for deploying EUMS:
+Deployment is currently done using the Go Release Management system. Below are the steps for deploying EUMS, both for an initial deploy to a new machine and for subsequent upgrade deploys to an existing machine.
 
-1. **(one-time only)** Set up initial configuration for the production server.
-  * Create a deploy user with a home directory (no password necessary).
-  * Allow remote access via public / private keys.
+##### Initial Deploy
+
+The following steps are necessary for deploying to a machine for the first time. Please note the prerequisites above before executing these steps.
+
+On the new production server ...
+
+1. Create a deploy user with a home directory (no password necessary). This user should be the same one referenced in the environment variable section above.
+2. Allow remote access via public / private keys.
     * Create or retrieve the public key for the user on the machine being deploying _from_.
     * Copy this public key to a 'authorized_keys' file within the the /home/\<name-of-deploy-user>/.ssh/ directory on the production server.
-  * Allow this user to run sudo on any command without a password. 
+3. Allow this user to run sudo on any command without a password. 
     * Run 'sudo visudo'
     * Add this line to the bottom of the file: 'deployuser ALL=(ALL) NOPASSWD:ALL' (without quotes)
 
-2a. (Deploying from CI server) Set up a new pipeline for your production deploy.
-  * **(one-time only)** Clone a previous production-like pipeline. Make sure the name reflects your new production deploy (e.g. 'eums-prod-uganda').
-  * **(one-time only)** Update the environment variables in the pipeline's top level 'Environment Variables' tab. Refer to the above environment variables table. Save the new pipeline.
-  * **(one-time only)** Place the new pipeline within the 'eums-prod' environment. You can do this via the 'Environments' menu item at the top of the page. (This allows the proper agent to pick and execute the deploys.)
-  * **(one-time only)** Un-pause the pipeline. 
-  * Kick off the first stage of the pipeline, 'fetch-artifacts'. Wait for this stage and the 'packaging' stage to complete.
-  * Once the 'packaging' stage is complete, place the map in the appropriate directory.
+
+On the Go Release Management server ...
+
+1. Clone a previous production-like pipeline. Make sure the name reflects your new production deploy (e.g. 'eums-prod-uganda').
+2. Update the environment variables in the pipeline's top level 'Environment Variables' tab. Refer to the above environment variables table. Save the new pipeline.
+3. Place the new pipeline within the 'eums-prod' environment. You can do this via the 'Environments' menu item at the top of the page. (This allows a dedicated agent to pick and execute production deploys.)
+4. Un-pause the pipeline. 
+5. Kick off the first stage of the pipeline, 'fetch-artifacts'. Wait for this stage and the 'packaging' stage to complete.
+6. Once the 'packaging' stage is complete, place the map in the appropriate directory.
     * ssh into the CI server. Switch to the go user (sudo su - go)
     * cd to the /var/lib/go-agent2/pipelines/\<name of your new pipeline>/
     * Create a 'map' directory in this directory.
     * Within the 'map' directory, place your map GeoJSON file. This map GeoJSON file must be named 'districts.json'.
     * **Reminder:** Ensure your map environment variables are set correctly. This [tool](http://teczno.com/squares/#6/1.41/32.00) provides a way to find the appropriate latitude, longitude, and zoom level of your map for EUMS.
-  * Kick off the 'deploy-qa' stage. This should take roughly 10-15 minutes, due to the current size of the Docker image.
+7. Kick off the 'deploy' stage. This should take roughly 20-30 minutes.
+
+For doing subsequent upgrades to the production server, repeat steps 5) through 7).
