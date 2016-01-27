@@ -1,1 +1,1 @@
-blah
+The following links are to pages that are no longer relevant for the current EUMS system. They are here merely for reference.
