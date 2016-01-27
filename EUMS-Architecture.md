@@ -18,10 +18,6 @@ Since the responsibilities of the components are non-overlapping, functionality 
 
 Following from this, the components can be used by other applications that are not necessarily part of the End User Monitoring System (EUMS) ecosystem. For instance, the *Contacts Repository* has been developed as an independently deployable standalone application whose contact data can be consumed through a REST API by any other UNICEF application that uses contacts for its operations.
 
-### Scalability
-
-The need to scale the application horizontally has been taken in consideration during the development of its architecture. For instance, the *Contacts Repository*, being a separate independently deployable application can be scaled independent of the other components. This means that in case other UNICEF applications start to use the *Contacts Repository* as their source of contacts, the component’s volume handling capacity can be easily increased to meet the needs without having to touch the other components in the EUMS ecosystem.
-
 ## Delivery Practices
 
 ### Test Driven Development
