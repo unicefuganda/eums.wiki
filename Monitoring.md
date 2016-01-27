@@ -1,5 +1,3 @@
-## Basic monitoring
-
 Before the end of Phase 2, basic monitoring will be put in place for all processes running under Supervisor. These include:
 
 * The EUMS application (uWSGI)
