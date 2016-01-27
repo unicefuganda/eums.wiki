@@ -26,7 +26,7 @@ Before the end of Phase II, basic monitoring will be put in place for all proces
 * The ElasticSearch process
 * The web server (nginx)
 
-When one of these applications or processes goes down, basic notifications will be sent to appropriate administrators for that EUMS instance. With the given Supervisor logs, an administrator can then diagnose the issue and fix accordingly. Note that by the end of Phase II, we do not foresee this having to occur often, but when issues do come up, then this is the way to address them for now.
+When one of these applications or processes goes down, basic notifications will be sent to appropriate administrators for that EUMS instance. Within the appropriate Supervisor logs, an administrator can then diagnose the issue and fix accordingly. Note that by the end of Phase II, we do not foresee frequent issues to come up that need resolving. However, when issues do arise, this monitoring will be the mechanism for notification and subsequent fixing.
 
 ## Performance
 
