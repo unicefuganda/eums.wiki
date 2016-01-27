@@ -1,24 +1,16 @@
 In order to use a country's map within EUMS, the following information is needed:
 
-* A GeoJSON map that is under 500K in size, ideally created from OpenStreetMaps.
-* The center coordinates of the map based on the WGS 84 coordinate system (this is what is used by OpenStreetMaps).
+* A GeoJSON map that is under 500K in size, based on the WGS 84 coordinate system (this is what is used by OpenStreetMaps).
+* The center coordinates of the map, which are also based on this coordinate system.
 * The zoom level for the map, which will determine how it fits within the EUMS dashboard page.
 
 This document is a reference document to help obtain this information.
 
-#### 1. Prerequisites
+#### Obtaining a GeoJSON map
 
-* GDAL (GeoSpatial Data Abstraction Library)
-	* For Mac OSX - Install this by running `brew install gdal`
-	* Instructions on building and installing this for other operating systems can be found [here] (http://www.gdal.org/wince.html) for Windows  and [here] (http://www.sarasafavi.com/installing-gdalogr-on-ubuntu.html) for Ubuntu Linux.
-* Acquire the country's Shapefile. 
-	* OpenStreetMaps is based on the WGS 84 coordinate system, so you'll need a Shapefile that conforms to this coordinate system. 
-	* Therefore, make sure your Shapefile includes a projection file (extension .prj) for this coordinate system (along with the required files with extensions .shp, .shx, and .dbf).
-
-
-####2. Convert Shapefile to GeoJSON file
-
-Installing `gdal` will give you a commandline tool known as `ogr2ogr` which enables you to convert a Shapefile (`.shp`) to a GeoJSON file (`.json` or `.geojson`). In addition, the website [mapshaper.org] (http://mapshaper.org) will allow you to simplify the GeoJSON file so that it can be consumed directly on the front end.
+* There are a few websites that allow you to directly download GeoJSON files for specific countries. One website to look at is [here](https://github.com/nyaruka/posm-extracts). You can search for the country you want, and make sure to grab the simplified version.
+* If you are able to find a GeoJSON file, but it is not small enough in size, there is a handy website called [mapshaper](http://mapshaper.org) which will allow you to simplify your map.
+* If you cannot find a GeoJSON map directly for your country, you'll need to look for a Shapefile of your country that is based on the same coordinate system mentioned above (WGS 84). There is a command line tool called 'ogr2ogr' that you can download that allows the conversion from a Shapefile to a GeoJSON file via appropriate command line options. Note also that one country's Shapefile has multiple files. Make sure you have the projection file (.prj) along with other required files (.shp, .shx, and .dbf) before attempting conversion.
 
 #####Steps:
 
