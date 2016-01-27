@@ -35,8 +35,10 @@ Although the number of deliveries and VISION imported data will increase over ti
 The NGINX configuration depends on the expected amount of traffic on the EUMS site. Out of the box, the NGINX configuration is fairly optimized compared to other web servers. With each EUMS instance having its own set of resources for each country, the number of requests per second hitting the site should not reach the level of what can be considered high traffic sites. The following configuration settings are some of the more important and are set currently upon deployment of the EUMS system:
 
 * **worker_processes** - 4
-* **worker_connections** - 1024 - Note that this depends on the OS's 'open file' limit to be set high enough.
+* **worker_connections** - 1024 - b/c of the way browsers communicate with web servers, this usually means ~500 requests can be handled per worker process.
 * **keepalive_timeout** - 65
+* **client_body_buffer_size** - 32k
+* ** client_max_body_size** - currently EUMS uploads files, but they are no bigger than 1M, so as long as this setting is sufficient for that.
 
 #### uWSGI
 
