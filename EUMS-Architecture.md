@@ -40,14 +40,15 @@ This component also deals with importing CSV data from *V​ISION / Data Warehou
 
 #### ￼Technologies
 
-This component is built using P​ython, Django, PostgreSQL, w​ith REST API capabilities delivered through the *Django Restframework* p​lugin. It handles task scheduling and queuing using *C​elery*, ​with *R​edis* as a backend.
+P​ython 2.7, Django 1.7, PostgreSQL 9.3, C​elery 3.1, R​edis, ElasticSearch 2.0
 
 #### Rationale
 
 * Django offers a significant portion of the requirements of EUMS, namely user authorization and authentication, etc.
 * Django makes creation of RESTful API endpoints rather easy (through the *Django Restframework* plugin).
 * Most UNICEF software currently runs on *Python / Django*, so it will be easier to maintain for UNICEF teams.
-* It is a tried and tested, production ready stack.
+* Background tasks are handled by Celery with Redis as its backend.
+* ElasticSearch is used as a search engine for more performant searching on select report pages.
 
 ### 2. Web Client
 
@@ -55,16 +56,17 @@ The Web Client is responsible for providing an interface through which users can
 
 #### Technologies
 
-AngularJS, HTML5, Jasmine (testing), Grunt (build automation).
+AngularJS 1.x, HTML5, Grunt (build automation), Jasmine (testing), Protractor (testing), Selenium (testing).
 
 #### Rationale
 
 * The AngularJS is a tried and tested front end JavaScript framework that allows for creation of interactive and immersive user interfaces in the browser.
-* Most developers are conversant with JavaScript and HTML, so the learning curve for maintainers and evolvers will be greatly reduced as opposed to if the stack was based on unfamiliar languages.
+* Most developers are conversant with JavaScript and HTML, so the learning curve for maintainers and future developers will be greatly reduced as opposed to if the stack was based on unfamiliar languages.
+* AngularJS provides a browser-based testing framework using Protractor, which uses Selenium. This allows higher level testing of functional requirements via the browser.
 
 #### Assumptions
 
-The minimum browser version currently supported is Chrome 25+.
+Browser support is limited to modern browsers (HTML5 friendly).
 
 ### 3. Contacts Repository
 
