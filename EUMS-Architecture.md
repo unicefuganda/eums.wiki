@@ -4,7 +4,7 @@
 
 ### Architecture
 
-![EUMS System Architecture Diagram](https://github.com/unicefuganda/eums/blob/master/docs/eums-system-architecture-diagram.png)
+![EUMS System Architecture Diagram](https://raw.githubusercontent.com/unicefuganda/eums/arch-diagram-playground/docs/eums-diagram-architecture.png)
 
 ## Architectural Principles
 
