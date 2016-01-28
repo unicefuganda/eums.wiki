@@ -1,7 +1,7 @@
 
 ![EUMS Context Diagram](https://raw.githubusercontent.com/unicefuganda/eums/master/docs/eums-context-diagram.png)
 
-![EUMS System Architecture Diagram](https://raw.githubusercontent.com/unicefuganda/eums/arch-diagram-playground/docs/eums-diagram-architecture.png)
+![EUMS System Architecture Diagram](https://raw.githubusercontent.com/unicefuganda/eums/master/docs/eums-architecture-diagram.png)
 
 ## Architectural Principles
 
