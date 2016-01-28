@@ -63,7 +63,7 @@ The NGINX configuration depends on the expected amount of traffic on the EUMS si
 
 The uWSGI server is configured to allows quick communication between the web server (NGINX) and the Django application. The configuration uses a basic production configuration. Using a master process, it has 2 workers (synonymous with processes) running at all times by default. If the amount of workers needs to be increased, then a simple ini configuration file change is needed. Just add the line 'workers = \<# of workers>' to the ini file, which is currently located in the /etc/uwsgi/sites/ directory.
 
-If you are trying to troubleshoot issues that seem to be coming from the uWSGI server, then you can quickly install a utility called 'uwsgitop' (via pip). This will give you top like statistics on your uWSGI workers.
+If you are trying to troubleshoot issues that seem to be coming from the uWSGI server, then you can quickly install a utility called 'uwsgitop' (via pip). This will give you top like statistics on your uWSGI server / workers.
 
 #### Celery
 
