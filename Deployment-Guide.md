@@ -33,7 +33,7 @@ The following environment variables need to be set in order for a successful dep
 | MAP_LONGITUDE | No | the longitude that represents the center longitude of your respective map; see [map reference](https://github.com/unicefuganda/eums/wiki/Map-Reference) |
 | MAP_LEVEL | No | this is the zoom level for your respective map; see [map reference](https://github.com/unicefuganda/eums/wiki/Map-Reference) |
 | ADMIN_PASSWORD | Yes | this is the password for the EUMS super user for logging into the EUMS system after a deploy |
-| SENTRY_DSN | No | this is the Sentry DSN that corresponds to the appropriate Sentry account used by EUMS to communicate with Sentry |
+| SENTRY_DSN | Yes | this is the Sentry DSN that corresponds to the appropriate Sentry account used by EUMS to communicate with Sentry |
 | GA_TRACKING_ID | No | this is the Google Analytics ID that corresponds to the appropriate EUMS instance |
 
 #### Prerequisites
