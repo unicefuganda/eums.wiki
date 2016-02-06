@@ -7,7 +7,7 @@
 
 ### Modularity and Maintainability
 
-Modular systems are easier to reason about than non-modular ones and hence are easier to extend, and therefore easier to maintain. The application is made of 3 main components namely the *B​ackend*,​ the *C​ontacts Service* and the *W​eb Client*. ​The boundaries between these components are clearly defined. The components do not share responsibilities.
+Modular systems are systems that have separate components with distinct responsibilities. This separation makes the overall system easier to extend and easier to maintain. The EUMS application is one such system and is made of 3 main components namely the *B​ackend*,​ the *C​ontacts Service* and the *W​eb Client*. ​The boundaries between these components are clearly defined. The components do not share responsibilities.
 
 Communication between the components is through clear APIs, which means that consumer components do not have to take into consideration the implementation details of the components whose services they are consuming.
 
