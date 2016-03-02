@@ -17,7 +17,6 @@ From a database perspective, the number of entities needed within the EUMS syste
 
 ## Monitoring
 
-_This section is still a work in progress. We are looking at utilizing Sentry for some or all of our monitoring needs._
 
 Before the end of Phase II, basic monitoring will be put in place for all processes running under Supervisor. These include:
 
@@ -30,7 +29,9 @@ Before the end of Phase II, basic monitoring will be put in place for all proces
 * The ElasticSearch process
 * The web server (nginx)
 
-When one of these applications or processes goes down, basic notifications will be sent to appropriate administrators for that EUMS instance. Within the appropriate Supervisor logs, an administrator can then diagnose the issue and fix accordingly. Note that by the end of Phase II, we do not foresee frequent issues to come up that need resolving. However, when issues do arise, this monitoring will be the mechanism for notification and subsequent fixing.
+When one of these applications or processes goes down, basic notifications will be sent to appropriate administrators for that EUMS instance. Within the appropriate Supervisor logs, an administrator can then diagnose the issue and fix accordingly. Note that by the end of Phase II, we do not foresee frequent issues to come up that need resolving. However, when issues do arise, this monitoring will be the mechanism for notification and subsequent fixing.    
+
+And we are currently using Sentry to collect any logs above error level. Sentry will send the email to administrators once it receives an error message. Sentry will also provide reports and analytics, please refer to [Sentry](https://getsentry.com/welcome/) for more details.
 
 ## Performance
 
