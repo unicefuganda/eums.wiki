@@ -82,7 +82,10 @@ The Celery configuration needs to both handle normal tasks, as well as periodic 
 
 The configuration of ElasticSearch is highly dependent on the fact that it is deployed on the same machine as the EUMS application. By doing this, it makes the configuration very simple, as well as the deployment. There are no changes needed to the ElasticSearch default configuration values since it is deployed as a single cluster with one node process. The flip side of this deployment is that memory needs to be watched as its usage may impact the amount of memory available for EUMs and other processes on the deployment box.
 
-For the purposes of the initial release of EUMS, ElasticSearch is being piloted on just a few report pages to gauge its usage and effectiveness. Therefore, after completion of Phase II, its memory usage should not have any discernible impact on the main EUMS application. In the future, the expectation is that it will become the de facto search application for EUMS across all its reporting pages and other pages that can utilize its speed. As it is more widely used by the EUMS application, consideration for using a separate machine or increasing the memory on the machine hosting the main EUMS application will need to be taken into consideration.   
+For the purposes of the initial release of EUMS, ElasticSearch is being piloted on just a few report pages to gauge its usage and effectiveness. Therefore, after completion of Phase II, its memory usage should not have any discernible impact on the main EUMS application. In the future, the expectation is that it will become the de facto search application for EUMS across all its reporting pages and other pages that can utilize its speed. As it is more widely used by the EUMS application, consideration for using a separate machine or increasing the memory on the machine hosting the main EUMS application will need to be taken into consideration.  
+eptance criterion of that story. 
+
+**Note:** To ensure the stability for ElasticSearch, searchable fields are bound to the request body for efficient query. As a trade-off, fuzzy search is not supported for PO/Waybill filter on Supply Efficiency Report.
 
 ## Notes
 
