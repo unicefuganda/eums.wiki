@@ -28,31 +28,28 @@ Performance Testing was done to test the time needed when loading a page. The av
 #### 3.1 Code Level
 1. Unit Test
 
-Unit test aims to verify the result of a particular function or method of a class instance. We use test to drive development, called TDD. Unit test was done before developing a new function or method, to ensure the code logic is right.
+To ensure the correctness of code logic during front-end development, unit test is used to cover functions for each story as many as possible. The popular combination of Karma and Jasmine is applied, Karma provides a reliable test environment for actually running tests and displaying execution results, while Jasmine is a behavior driven development framework for writing well structured tests.
 
 2. Integration Test
 
-Integration tests verify that the components of application work together. In this case, the interaction between two or more “units” is explicitly tested.
+To ensure the correctness of code logic during back-end development, backend test is implemented to cover as many data processing and business computation as possible. For EUMS, backend tests are writing by using test modules provided by Django and its extended REST frameworks, which are inherit from Python standard library. 
 
 3. Functional Test
 
-This test is performed to verify that the application performs and functions correctly according to requirements. Functional tests are user facing, they are written by developers together with BA(Business Analyst) and QA(Quality Analyst), from end user’s perspective. New functional tests were added when a feature finished.
-
-Note: Test coverage is tracked through third-party tool "coveralls".
-
+To ensure the health of core features of EUMS and reduce manually repetitive test, functional test is performed by using Protractor. Protractor is an end to end test runner which simulates user interactions by running in a number of real browsers, such as Chrome, Firefox, Safari etc.
 
 #### 3.2 Business Level
 1. Smoke Testing
 
-This test was done whenever a Build received (deployed to Test environment) for testing to make sure the major functionality are working fine, Build can be accepted and test can start.
+Smoke Testing is carried out whenever a Build received (deployed to Test environment) for testing to make sure the major functionality are working fine, Build can be accepted and test can start.
 
 2. System Integration Testing
 
-This is the test performed on the application under test, to verify the entire application works as perfect as the requirements. Critical Business scenarios were tested to make sure important functionality in the application works as intended without any errors.
+System Integration Testing is performed on the application under test, to verify the entire application works in the light of requirements. Critical Business scenarios are tested to make sure important functionality in the application works as intended without any errors.
 
 3. Regression Testing
 
-Regression Testing was performed each time a new build is deployed for testing which contains defect fixes and new enhancements, if any. Regression Testing is being done on the entire application and not just the functionality and defect fixes. This test ensures that existing functionality works fine after defect fix and new enhancements are added to the existing application. Test cases for new functionality are added to the existing test cases and executed.
+Regression Testing is performed each time a new build is deployed for testing which contains defect fixes and new enhancements, if any. Regression Testing is being done on the entire application and not just the functionality and defect fixes. This test ensures that existing functionality works fine after defect fix and new enhancements are added to the existing application. Test cases for new functionality are added to the existing test cases and executed.
 
 
 #### 3. Test Results
