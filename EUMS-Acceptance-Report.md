@@ -26,15 +26,15 @@ Performance Testing was done to test the time needed when loading a page. The av
 
 ### 3. Test Summary
 #### 3.1 Code Level
-1.Unit Test
+1. Unit Test
 
 To ensure the correctness of code logic during front-end development, Unit Test is used to cover functions for each story as many as possible. The popular combination of Karma and Jasmine is applied, Karma provides a reliable test environment for actually running tests and displaying execution results while Jasmine is a behavior-driven development framework for writing well-structured tests.
 
-2.Integration Test
+2. Integration Test
 
 To ensure the correctness of code logic during back-end development, backend test is implemented to cover as many data processing and business computation as possible. For EUMS, backend tests are writing by using test modules provided by Django and its extended REST frameworks, which is inherited from Python standard library. 
 
-3.Functional Test
+3. Functional Test
 
 To ensure the health of core features of EUMS and reduce manually repetitive test, Functional Test is performed by using Protractor. Protractor is an end to end test runner which simulates user interactions by running in a number of real browsers, such as Chrome, Firefox, Safari etc.
 
