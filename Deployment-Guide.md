@@ -24,7 +24,7 @@ The following environment variables need to be set in order for a successful dep
 | EUMS_HOST | No | this will be the hostname of the production server |
 | DJANGO_SECRET_KEY | Yes | this should be set to a unique, unpredictable value |
 | RAPIDPRO_API_TOKEN | Yes | this is the token that corresponds to the appropriate RapidPro account that the production server will be talking to |
-| EMAIL_PASSWORD | Yes | we are unsure if this is necessary so can put a random placeholder here for now |
+| EMAIL_PASSWORD | Yes | The email password that corresponds to the email account for exporting csv reports |
 | VISION_USER | Yes | this is the user name you will use to sync the vision data |
 | VISION_PASSWORD | Yes | this is the password you will use to sync the vision data |
 | VISION_BUSINESS_AREA_CODE | No | this is the business area code you will use to sync the vision data |a  |
