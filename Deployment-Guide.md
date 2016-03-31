@@ -12,7 +12,7 @@
   | End User Flow | END_USER |
 
   
-5. Config the rapid pro server
+5. Config the RapidPro server
 	1. Add contact group named `EUMS`
 	2. Make sure all below fields exist in the `EUMS` group: (Please note it's case sensitive)
 
