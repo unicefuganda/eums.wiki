@@ -11,6 +11,20 @@
   | Middle Man / Sub-consignee Flow | SUB_CONSIGNEES |
   | End User Flow | END_USER |
 
+  
+5. Config the rapid pro server
+	1. Add contact group named `EUMS`
+	2. Make sure all below fields exist in the `EUMS` group: (Please note it's case sensitive)
+
+	  | Field Name | Type |
+	  | ---- | --- |
+	  | firstname | Text |
+	  | lastname | Text |
+	  | districts | Text |
+	  | ips | Text |
+	  | outcomes | Text |
+	  | types | Text |
+
 ### EUMS
 
 #### Environment Variables
